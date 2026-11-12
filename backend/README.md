@@ -1,73 +1,133 @@
-# DrainMaster API
+# DrainMaster API e integração
 
-Backend NestJS 11, Prisma 7 e MySQL. Requer Node 22.12+ (ou Node 24) e MySQL 8. O frontend React esta conectado pelas telas /login e /cadastro; em desenvolvimento o Vite encaminha /api para localhost:3000.
+Backend NestJS 11 / Prisma 7 / MySQL. Execute os comandos na raiz do repositório com Node 22.12+ e MySQL 8. No PowerShell com scripts desabilitados, use `npm.cmd`.
 
-## Configurar
-
-Execute nesta pasta (`C:/Users/cg3037568/Documents/DrainMaster/backend`):
+## Executar
 
 ```powershell
-npm install
+npm.cmd ci
+npm.cmd --prefix backend ci
+Copy-Item backend/.env.example backend/.env
+# Preencha DATABASE_URL e JWT_SECRET no arquivo local; não versione segredos.
+npm.cmd --prefix backend run db:deploy
+npm.cmd --prefix backend run dev
+# Em outro terminal:
+npm.cmd run dev
 ```
 
-O `.env` local ja foi criado com valores sensiveis vazios. Em uma nova copia, execute `Copy-Item .env.example .env`. Preencha:
+DATABASE_URL usa `mysql://USUARIO:SENHA@localhost:3306/drainmaster`. Crie o banco antes. Gere JWT_SECRET com `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. O Vite encaminha `/api` para a porta 3000. Em produção configure VITE_API_URL na compilação, FRONTEND_ORIGIN no backend, HTTPS e TLS no MySQL.
 
-- `DATABASE_URL`: formato `mysql://USUARIO:SENHA@HOST:3306/NOME_DO_BANCO`. Crie antes o banco vazio. Use percent-encoding na senha e no usuario quando houver caracteres especiais.
-- `JWT_SECRET`: gere localmente com `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"` e cole o resultado somente no `.env`.
-- `FRONTEND_ORIGIN`: origem exata do frontend, sem barra final.
-
-Nao coloque segredos em variaveis `VITE_*`: elas sao publicas. O `.gitignore` exclui os arquivos `.env`, dependencias e cliente gerado.
-
-```powershell
-npm run prisma:validate
-npm run prisma:generate
-npm run db:deploy
-npm run dev
-```
-
-`db:deploy` aplica a migracao versionada que cria `users`. Para futuras alteracoes no schema, use `npm run db:migrate -- --name nome_da_alteracao` em desenvolvimento e versione a migracao criada. `npm run dev` compila e inicia; reinicie depois de editar TypeScript. Para producao: `npm run build` e `npm start`.
-
-Para criar o banco vazio, execute no MySQL Workbench ou terminal MySQL:
-
-```sql
-CREATE DATABASE drainmaster CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-A migracao inicial usa MySQL. Se voce criou um banco PostgreSQL, esta alteracao nao transfere os dados. Atualize DATABASE_URL no `.env` para o MySQL.
+A migração `20261112000000_account_security` é aditiva e mantém usuários existentes. Não foi aplicada nesta entrega: esta cópia não contém `.env` com credenciais. Os testes usam persistência simulada, inclusive o contrato HTTP com servidor NestJS real.
 
 ## Rotas
 
-API local: `http://localhost:3000/api`. Envie JSON com `Content-Type: application/json`.
+### Tabela preparada para a loja
 
-| Metodo | Rota | Dados / resultado |
+O modelo `ShopItem` em `prisma/schema.prisma` representa o catálogo de ferramentas e melhorias do jogo, na tabela MySQL `shop_items`.
+
+| Campo | Finalidade |
+| --- | --- |
+| id | UUID do item |
+| code | Código único e estável para identificar o item no jogo |
+| name / description | Nome e descrição do produto |
+| imageUrl | Endereço opcional da imagem |
+| pricePoints | Preço inteiro em pontos, sem valores negativos |
+| requiredLevel | Nível mínimo concluído para desbloquear o item; 0 libera desde o início |
+| isActive | Permite retirar o item do catálogo sem apagá-lo |
+| createdAt / updatedAt | Datas de criação e atualização |
+
+A migração `20261112000100_create_shop_items` cria a tabela. Aplique com `npm.cmd --prefix backend run db:deploy` depois de configurar `backend/.env`. A tabela ainda não foi criada no banco deste ambiente, pois esta cópia não possui `.env`.
+
+Para o radar citado nos requisitos, configure `requiredLevel = 1`. A futura operação de compra deverá verificar no servidor o nível concluído e o saldo do jogador. Esta tabela é somente o catálogo: compras, inventário, saldo e rotas da loja serão implementados na etapa da loja.
+
+Todas abaixo de `/api`. Rotas autenticadas recebem `Authorization: Bearer TOKEN`.
+
+| Método | Rota | Acesso e corpo |
 | --- | --- | --- |
-| POST | /auth/register | `{ "name": "Ana", "email": "ana@example.com", "password": "uma senha longa escolhida" }`; retorna usuario sem hash (201) |
-| POST | /auth/login | `{ "email": "ana@example.com", "password": "uma senha longa escolhida" }`; retorna `access_token`, `token_type`, `expires_in` (200) |
-| GET | /auth/me | Header `Authorization: Bearer SEU_TOKEN`; retorna usuario sem hash |
+| POST | auth/register | Público: name, email, password (12–128 caracteres) |
+| POST | auth/login | Público: email, password; retorna access_token e expires_in |
+| GET | auth/me | Autenticado: perfil sem hash |
+| PATCH | users/me | Autenticado: name, avatarUrl (HTTPS ou null) |
+| POST | auth/logout | Invalida todas as sessões da conta |
+| POST | auth/change-password | currentPassword, password; invalida sessões |
+| DELETE | users/me | password; exclui usuário e progresso em cascata |
+| POST | auth/forgot-password | email; envia link com validade de 15 minutos |
+| POST | auth/reset-password | token, password; uso único, invalida sessões |
+| GET / PUT | game/progress | Autenticado; PUT recebe `{ "state": { ... } }` |
 
-Senhas de cadastro: 12 a 128 caracteres. E-mails sao normalizados para minusculas. Campos desconhecidos sao rejeitados. Erros: 400 dados invalidos; 401 credenciais/token invalidos; 409 cadastro conflitante; 429 excesso de requisicoes. Cadastro nao autentica automaticamente: realize login em seguida.
+Contas novas são PLAYER. Um operador do banco pode promover uma conta existente para ADMIN via Prisma Studio; o cadastro público não aceita role. Não há interface para promover contas.
 
-O token expira em 15 minutos por padrao. O frontend mantem a sessao apenas em memoria, sem localStorage ou URLs; recarregar a pagina exige novo login. Logout local consiste em descartar o token; um token ja emitido permanece valido ate expirar. Nao ha refresh token, recuperacao de senha nem verificacao de email nesta entrega.
+## Autenticação
 
-## Seguranca e operacao
+Cinco falhas consecutivas bloqueiam a conta por 15 minutos; há também limite por IP. Senhas usam Argon2id. JWT dura 15 minutos por padrão. A versão de token é conferida no banco em cada acesso, permitindo invalidar sessões. O frontend mantém o token em memória: recarregar a página exige login. Logout limpa o estado local mesmo em falha de rede; nessa situação o servidor pode continuar aceitando o token até expirar.
 
-- Argon2id com salt automatico; senha e hash nao aparecem nas respostas.
-- JWT HS256 com validade, emissor e audiencia verificados; segredo obrigatorio no ambiente.
-- Limite de 5 requisicoes/minuto/IP em cada rota de login e cadastro; demais rotas 60/minuto/IP. Armazenamento do limite em memoria: com multiplas instancias, adote armazenamento compartilhado.
-- Helmet, JSON limitado a 16 KB, CORS com origem explicita, respostas de autenticacao com `Cache-Control: no-store`.
-- Em producao, use HTTPS no proxy e `NODE_ENV=production`; o driver exige TLS com certificado valido no MySQL. Para certificado privado, configure a CA confiavel no ambiente do Node (`NODE_EXTRA_CA_CERTS`). A conexao em producao habilita TLS com rejectUnauthorized: true no driver MariaDB. Parametros de query da URL nao configuram o driver; use os campos de conexao documentados.
-- Use usuario MySQL com privilegios minimos; separe a conta de migracao da conta de execucao. Nao habilite `trust proxy` sem definir os proxies confiaveis da sua infraestrutura.
-- A unicidade de email pode ser inferida pelo resultado do cadastro. Para um portal que exija ocultar existencia de contas, adicione um fluxo de confirmacao por email com resposta uniforme.
+Para recuperação de senha configure SMTP_URL e MAIL_FROM. Sem SMTP a rota retorna 503 e não simula envio. O link usa fragmento de URL, removido ao abrir a tela, e apenas o hash do token é armazenado. Envio real não foi testado. A foto é um endereço HTTPS; não existe upload de arquivos.
 
-## Verificacao
+## Integração Godot
 
-`npm test` compila e executa testes de validacao, hash, duplicidade e JWT, alem do contrato HTTP entre o cliente frontend e um servidor NestJS real, usando persistencia simulada. Esses testes nao substituem teste de integracao com MySQL. A tabela users existente e a conexao foram conferidas. Uma conta temporaria confirmou cadastro, login e perfil protegido no MySQL real, sendo removida ao final; a migracao nao foi reaplicada.
+A página `/jogo` aceita somente mensagens do iframe atual e da própria origem. Não transmite JWT ao iframe.
 
-## Documentacao oficial consultada
+1. Depois de instalar o listener para restauração, o jogo envia `window.parent.postMessage({ type: 'drainmaster:ready' }, window.location.origin)`.
+2. A página lê a API e responde `{ type: 'drainmaster:restore', state }`; state pode ser null.
+3. Para salvar, o jogo envia `{ type: 'drainmaster:save', state: { ... } }` para a mesma origem.
+4. O jogo deve validar origem e remetente (`window.parent`) ao receber restauração. Envie apenas o estado serializável necessário e limite o tamanho a menos de 16 KB.
 
-- [NestJS: autenticacao](https://docs.nestjs.com/security/authentication)
-- [NestJS: validacao](https://docs.nestjs.com/techniques/validation)
-- [NestJS: limite de requisicoes](https://docs.nestjs.com/security/rate-limiting)
-- [Prisma 7: MySQL e driver adapter](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/mysql)
+**O export atual não implementa esse protocolo.** É necessário alterar os scripts Godot e exportar novamente. O repositório contém Jogo.pck/wasm, sem fonte Godot. O backend armazena um save privado, não verifica pontuação: não é adequado publicar ranking ou validar compras com esse estado enviado pelo cliente. Não foram criadas pontuações fictícias. Mecânicas de coleta, transporte, mercado e loja permanecem responsabilidade do jogo.
 
-Validacao nesta entrega: backend compilado e seis testes aprovados. Neste ambiente Windows o isolamento por subprocesso foi bloqueado; os testes foram executados com `node --test --test-isolation=none test/*.test.cjs`. Os seis testes usam persistencia simulada. Uma verificacao adicional confirmou cadastro, login e perfil protegido no MySQL real; a conta temporaria foi removida. A migracao nao foi reaplicada.
+## Cobertura e pendências dos PDFs
+
+Implementados: autenticacao por senha, bloqueio, revogacao, recuperacao via SMTP, perfil, exclusao, armazenamento privado do progresso, ponte frontend/Godot preparada e moderacao de jogadores. O painel /admin mostra contagem de contas e saves; nao mede visitas ou sessoes de jogo.
+
+Ainda pendentes: OAuth Google/Facebook (credenciais e implementação do fluxo), moderação de usuários e relatórios de engajamento, data de nascimento no cadastro, loja/regras e sincronização efetiva do jogo. O frontend informa que login social não está configurado. Não considerar esta entrega implementação integral dos dois PDFs.
+
+## Validação
+
+`npm.cmd --prefix backend test` compila e executa dez testes: validação, normalização, hash, duplicidade, JWT, contrato HTTP frontend/NestJS, bloqueio e expiração, revogação, exclusão, reset expirado e uso único. Persistência simulada. Execute `npm.cmd run build` para compilar o frontend. Integração real MySQL/SMTP/OAuth e inspeção visual em navegador ainda exigem validação.
+
+Referências oficiais: [autenticação NestJS](https://docs.nestjs.com/security/authentication), [ValidationPipe](https://docs.nestjs.com/techniques/validation).
+
+
+## Estrutura e responsabilidades
+
+O recurso de notícias foi removido: não há página, links, módulo nem rotas `/api/news`. A migração histórica e o modelo legado `Article` com `@@ignore` foram preservados para evitar apagar dados existentes; esse modelo não é exposto pelo cliente Prisma.
+
+A organiza??o segue os m?dulos de funcionalidade da documenta??o do NestJS:
+
+```text
+backend/
+  prisma/                 Schema e migra??es do banco
+  src/
+    main.ts               Inicializa??o HTTP, CORS, valida??o e prefixo /api
+    app.module.ts         Composi??o dos m?dulos e limite global de requisi??es
+    config/               Valida??o das vari?veis de ambiente
+    prisma/               PrismaModule e servi?o de conex?o compartilhado
+    auth/                 Login, cadastro, sess?o, senha e guards
+      dto/                Contratos de entrada de autentica??o
+      guards/             AuthGuard e AdminGuard
+    users/                Edi??o de perfil e exclus?o da pr?pria conta
+      dto/
+      dto/
+      dto/
+    game/                 Leitura e grava??o do progresso privado
+      dto/
+    admin/                Modera??o e contagens administrativas
+      dto/
+    generated/            Cliente Prisma gerado; n?o editar
+  test/                   Testes de seguran?a e contratos HTTP
+```
+
+Cada dom?nio possui `*.module.ts`, `*.controller.ts`, `*.service.ts` e `dto/`. Controllers recebem dados HTTP e delegam opera??es aos services. Services concentram as opera??es do dom?nio. DTOs validam entradas. M?dulos declaram depend?ncias e limitam os providers exportados. PrismaModule exporta a conex?o; AuthModule exporta autentica??o e autoriza??o para os m?dulos que as utilizam. O AppModule comp?e a aplica??o, sem concentrar os services de todos os dom?nios.
+
+AuthGuard verifica JWT, conta ativa e versao do token. AdminGuard exige ADMIN depois de AuthGuard. Parametros de identificacao na moderacao usam ParseUUIDPipe.
+
+As altera??es de perfil e exclus?o passaram de `/api/auth/me` para `/api/users/me`; o frontend foi atualizado. `GET /api/auth/me` continua sendo a consulta da identidade da sess?o. As demais URLs foram preservadas. Esta reorganiza??o n?o altera o schema nem exige uma nova migra??o.
+
+Use `npm.cmd --prefix backend run format` para formatar e `npm.cmd --prefix backend run format:check` para conferir o padr?o. O cliente Prisma gerado ? ignorado. O teste `modules-api.test.cjs` carrega o AppModule completo com banco simulado e verifica resolu??o de depend?ncias, permiss?es e contratos de rotas.
+
+Refer?ncias: [m?dulos](https://docs.nestjs.com/modules), [controllers](https://docs.nestjs.com/controllers), [providers](https://docs.nestjs.com/providers).
+
+## Mockup SQL
+
+Estrutura e dados ficticios portateis ficam em `mockup/drainmaster.sql`. Leia `mockup/README.md` para importar, acessar as contas de demonstracao e regenerar os exemplos. O SQL inclui usuarios, progresso, itens do jogo e fixtures JSON do catalogo e carrinho da loja visual.
+
+ONGs foram removidas da interface, da administracao e da API. O modelo legado `Organization` foi marcado com `@@ignore`, preservando tabelas preexistentes sem expor acesso no cliente Prisma. O mockup nao cria nem preenche ONGs ou noticias.

@@ -1,0 +1,141 @@
+{
+  "result": "passed",
+  "checks": [
+    "catalog and images",
+    "carousel controls",
+    "category filters",
+    "accent insensitive search",
+    "empty search",
+    "price sorting",
+    "product variant and quantity",
+    "cart add/change/remove",
+    "cart persistence",
+    "purchase simulation",
+    "mobile category navigation",
+    "320–1440px overflow",
+    "browser errors"
+  ],
+  "overflows": [
+    {
+      "width": 320,
+      "document": 320,
+      "nav": {
+        "x": 12,
+        "y": 12,
+        "width": 176.5,
+        "height": 39.5,
+        "top": 12,
+        "right": 188.5,
+        "bottom": 51.5,
+        "left": 12
+      },
+      "hero": {
+        "x": 12,
+        "y": 12,
+        "width": 296,
+        "height": 408,
+        "top": 12,
+        "right": 308,
+        "bottom": 420,
+        "left": 12
+      }
+    },
+    {
+      "width": 390,
+      "document": 390,
+      "nav": {
+        "x": 12,
+        "y": 12,
+        "width": 209.296875,
+        "height": 39.5,
+        "top": 12,
+        "right": 221.296875,
+        "bottom": 51.5,
+        "left": 12
+      },
+      "hero": {
+        "x": 12,
+        "y": 12,
+        "width": 366,
+        "height": 408,
+        "top": 12,
+        "right": 378,
+        "bottom": 420,
+        "left": 12
+      }
+    },
+    {
+      "width": 768,
+      "document": 768,
+      "nav": {
+        "x": 12,
+        "y": 12,
+        "width": 209.296875,
+        "height": 39.5,
+        "top": 12,
+        "right": 221.296875,
+        "bottom": 51.5,
+        "left": 12
+      },
+      "hero": {
+        "x": 12,
+        "y": 12,
+        "width": 744,
+        "height": 630,
+        "top": 12,
+        "right": 756,
+        "bottom": 642,
+        "left": 12
+      }
+    },
+    {
+      "width": 1024,
+      "document": 1024,
+      "nav": {
+        "x": 12,
+        "y": 12,
+        "width": 348.171875,
+        "height": 39.5,
+        "top": 12,
+        "right": 360.171875,
+        "bottom": 51.5,
+        "left": 12
+      },
+      "hero": {
+        "x": 12,
+        "y": 12,
+        "width": 494,
+        "height": 876,
+        "top": 12,
+        "right": 506,
+        "bottom": 888,
+        "left": 12
+      }
+    },
+    {
+      "width": 1440,
+      "document": 1440,
+      "nav": {
+        "x": 12,
+        "y": 12,
+        "width": 395.171875,
+        "height": 39.5,
+        "top": 12,
+        "right": 407.171875,
+        "bottom": 51.5,
+        "left": 12
+      },
+      "hero": {
+        "x": 12,
+        "y": 12,
+        "width": 702,
+        "height": 876,
+        "top": 12,
+        "right": 714,
+        "bottom": 888,
+        "left": 12
+      }
+    }
+  ],
+  "errors": []
+}

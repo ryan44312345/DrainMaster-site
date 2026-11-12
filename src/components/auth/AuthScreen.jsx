@@ -72,6 +72,7 @@ export default function AuthScreen({ register = false }) {
       } else {
         await login({ email, password });
         form.reset();
+        navigate('/jogo');
       }
     } catch (failure) {
       setError(failure.message);
@@ -96,6 +97,7 @@ export default function AuthScreen({ register = false }) {
               <h1 id="auth-heading">Você está conectado</h1>
               <p role="status">Bem-vindo, {user.name}.</p>
               <p className="auth-account-email">{user.email}</p>
+              <Link to="/perfil">Editar perfil e seguran?a</Link>
               <Link to="/jogo" className="auth-submit">Acessar o jogo</Link>
               <button type="button" className="auth-text-button" onClick={logout}>Sair da conta</button>
             </div>
@@ -124,6 +126,7 @@ export default function AuthScreen({ register = false }) {
                   {pending ? (register ? 'Criando conta…' : 'Entrando…') : (register ? 'Começar Agora' : 'Entrar')}
                 </button>
               </form>
+              {!register && <p className="auth-switch"><Link to="/recuperar-senha">Esqueci minha senha</Link></p>}
               <div className="auth-divider"><span>ou continue com</span></div>
               <div className="auth-socials">
                 <button type="button" onClick={() => setNotice('O acesso com Google ainda não está configurado. Use seu e-mail e senha.')} disabled={pending}><FaGoogle aria-hidden="true" />Google</button>

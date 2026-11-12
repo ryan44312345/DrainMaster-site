@@ -206,3 +206,10 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-mascot { animation: none; transform: none; }
 }
+
+.account-panel { width: min(100%, 640px); margin: 24px auto; padding: clamp(20px, 5vw, 48px); background: #fff; border-radius: 16px; color: #16232d; font-family: Outfit, sans-serif; }
+.account-panel h1 { font-size: 32px; margin: 24px 0; font-weight: 700; }
+.account-panel h2 { font-size: 22px; margin: 36px 0 16px; font-weight: 600; }
+.account-panel form { display: grid; gap: 16px; margin: 24px 0; }
+.account-panel .auth-submit { margin-top: 8px; }
+.account-panel a { color: #193e49; text-decoration: underline; text-underline-offset: 3px; }

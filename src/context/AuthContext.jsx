@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
     setSession({ user, token: result.access_token, expiresAt: Date.now() + result.expires_in * 1000 });
   }
 
-  return <AuthContext.Provider value={{ user: session?.user ?? null, login, logout: () => setSession(null) }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user: session?.user ?? null, token: session?.token, login, refresh: async () => { const user = await authApi.me(session.token); setSession(old => old ? { ...old, user } : null); }, logout: async () => { try { if (session) await authApi.logout(session.token); } finally { setSession(null); } } }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

@@ -1,21 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   AlertTriangle,
-  BarChart3,
-  Check,
   Eye,
-  Gamepad2,
   HeartHandshake,
   Lightbulb,
-  Maximize,
-  Minimize,
   MousePointerClick,
-  RotateCcw,
   SlidersHorizontal,
-  Star,
   Trophy,
 } from 'lucide-react';
 import { Link } from 'react-router';
+import { useAuth } from '../context/AuthContext';
+import { portalApi } from '../lib/portal-api';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 
@@ -28,21 +23,6 @@ const HOW_TO_PLAY = [
   { icon: MousePointerClick, text: 'Clique nas opções para ver os detalhes e consequências.' },
   { icon: SlidersHorizontal, text: 'Escolha as melhorias adequadas para resolver cada situação.' },
   { icon: Trophy, text: 'Ganhe pontos e avance pelos níveis!' },
-];
-
-/* Valores ilustrativos — serão sincronizados com o jogo futuramente. */
-const PROGRESS = [
-  { icon: Star, value: '1250', label: 'Pontos' },
-  { icon: BarChart3, value: '4', label: 'Fases Completas' },
-  { icon: Trophy, value: '85%', label: 'Drenagem' },
-];
-
-const RANKING = [
-  { position: 1, name: 'Ana P.', points: 2480 },
-  { position: 2, name: 'Bruno S.', points: 2140 },
-  { position: 3, name: 'Carla M.', points: 1875 },
-  { position: 4, name: 'Diego F.', points: 1520 },
-  { position: 5, name: 'Você', points: 1250, isYou: true },
 ];
 
 const EXPLORE_CARDS = [
@@ -74,6 +54,27 @@ const EXPLORE_CARDS = [
 
 /* ── Página ────────────────────────────────────────────────────────── */
 const Jogo = () => {
+  const { user, token } = useAuth();
+  const frame = useRef(null);
+  const [saveStatus, setSaveStatus] = useState('');
+  useEffect(() => {
+    let active = true;
+    const origin = window.location.origin;
+    async function receive(event) {
+      if (event.origin !== origin || event.source !== frame.current?.contentWindow || !token) return;
+      try {
+        if (event.data?.type === 'drainmaster:ready') {
+          const progress = await portalApi('game/progress', { token });
+          if (active) frame.current?.contentWindow?.postMessage({ type: 'drainmaster:restore', state: progress.state }, origin);
+        } else if (event.data?.type === 'drainmaster:save' && event.data.state && typeof event.data.state === 'object' && !Array.isArray(event.data.state)) {
+          await portalApi('game/progress', { token, method: 'PUT', body: { state: event.data.state } });
+          if (active) setSaveStatus('Progresso salvo na sua conta.');
+        }
+      } catch (error) { if (active) setSaveStatus(error.message); }
+    }
+    window.addEventListener('message', receive);
+    return () => { active = false; window.removeEventListener('message', receive); };
+  }, [token]);
   return (
     <div className="min-h-screen bg-[#F1F1EC]">
       <Header/>
@@ -130,6 +131,8 @@ const Jogo = () => {
               <div className="animate-fade-up min-w-0" style={{ animationDelay: '0.24s' }}>
                 <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[#161B21]/8 bg-[#F1F1EC] shadow-[0_14px_35px_-24px_rgba(22,27,33,0.35)]">
                   <iframe
+                    ref={frame}
+                    key={user?.id || "guest"}
                     src="/drainmaster-game/Jogo.html"
                     title="DrainMaster — jogo de drenagem"
                     className="h-full w-full border-0"
@@ -168,29 +171,8 @@ const Jogo = () => {
                   style={{ animationDelay: '0.38s' }}
                 >
                   <h2 className="text-lg font-extrabold text-[#161B21]">Seu Progresso</h2>
-                  <ul className="mt-5 space-y-4">
-                    {PROGRESS.map((stat, index) => (
-                      <li key={index} className="flex items-center gap-3">
-                        <span
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F1EC]"
-                          style={{ color: INK }}
-                        >
-                          <stat.icon size={17} aria-hidden="true" />
-                        </span>
-                        <span>
-                          <span className="block text-xl font-extrabold leading-none text-[#161B21] tabular-nums">
-                            {stat.value}
-                          </span>
-                          <span className="mt-1 block text-xs font-medium text-[#6B7280]">
-                            {stat.label}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-5 border-t border-[#161B21]/8 pt-3 text-[11px] text-[#8A8F98]">
-                    Valores de demonstração — em breve sincronizados com o jogo.
-                  </p>
+                  <p className="mt-5 text-sm" role="status">{saveStatus || (user ? 'Conta conectada. O salvamento depende da integra??o do export do jogo.' : 'Entre para salvar quando a integra??o do jogo estiver dispon?vel.')}</p>
+                  {!user && <Link to="/login" className="underline">Entrar na conta</Link>}
                 </div>
               </div>
             </div>

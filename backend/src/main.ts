@@ -10,10 +10,32 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
   app.use(helmet());
+  app.use(
+    '/api',
+    (
+      _req: import('express').Request,
+      res: import('express').Response,
+      next: import('express').NextFunction,
+    ) => {
+      res.setHeader('Cache-Control', 'no-store');
+      next();
+    },
+  );
   app.use(json({ limit: '16kb' }));
-  app.enableCors({ origin: config.getOrThrow<string>('FRONTEND_ORIGIN'), methods: ['GET', 'POST'], allowedHeaders: ['Content-Type', 'Authorization'] });
+  app.enableCors({
+    origin: config.getOrThrow<string>('FRONTEND_ORIGIN'),
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
   app.setGlobalPrefix('api');
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true, validationError: { target: false, value: false } }));
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+      validationError: { target: false, value: false },
+    }),
+  );
   app.enableShutdownHooks();
   await app.listen(config.getOrThrow<number>('PORT'));
 }

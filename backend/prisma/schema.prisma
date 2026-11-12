@@ -13,8 +13,61 @@ model User {
   name         String   @db.VarChar(100)
   email        String   @unique @db.VarChar(254)
   passwordHash String   @db.VarChar(255)
+  disabled Boolean @default(false)
+  role String @default("PLAYER") @db.VarChar(16)
+  progress GameProgress?
+  avatarUrl    String? @db.VarChar(2048)
+  tokenVersion Int @default(0)
+  failedLogins Int @default(0)
+  lockedUntil DateTime?
+  resetHash String? @unique @db.Char(64)
+  resetExpires DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@map("users")
+}
+
+model GameProgress {
+  userId String @id @db.Char(36)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  state Json
+  updatedAt DateTime @updatedAt
+  @@map("game_progress")
+}
+// Legacy table: preserved only to avoid deleting existing data.
+model Article {
+  id String @id @default(uuid()) @db.Char(36)
+  title String @db.VarChar(180)
+  body String @db.Text
+  createdAt DateTime @default(now())
+  @@ignore
+  @@map("articles")
+}
+// Legacy table: preserved only to avoid deleting existing data.
+model Organization {
+  id String @id @default(uuid()) @db.Char(36)
+  name String @db.VarChar(180)
+  mission String @db.Text
+  contact String @db.VarChar(500)
+  donationUrl String? @db.VarChar(2048)
+  @@ignore
+  @@map("organizations")
+}
+
+// Catalogo da loja do jogo. Os precos sao expressos em pontos, sem dinheiro real.
+model ShopItem {
+  id            String   @id @default(uuid()) @db.Char(36)
+  code          String   @unique @db.VarChar(80)
+  name          String   @db.VarChar(180)
+  description   String   @db.Text
+  imageUrl      String?  @db.VarChar(2048)
+  pricePoints   Int      @db.UnsignedInt
+  requiredLevel Int      @default(0) @db.UnsignedInt
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, requiredLevel])
+  @@map("shop_items")
 }

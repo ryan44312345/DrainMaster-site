@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T16:25:39-03:00",
+  "title": "Design System: DrainMaster /loja",
+  "extensions": {
+    "scope": "/loja",
+    "frontmatterSource": ".impeccable/surfaces/loja.md",
+    "sources": ["src/pages/Shop.jsx", "src/pages/shop.css", "src/lib/shop-catalog.js"],
+    "shadows": [
+      { "name": "mobile-menu", "value": "0 12px 28px #0f1c3426", "purpose": "Expanded mobile navigation." },
+      { "name": "slide-dot", "value": "0 1px 3px #0f1c3440", "purpose": "Dot contrast over photography." }
+    ],
+    "motion": [
+      { "name": "panel-hover", "value": "background .18s ease", "purpose": "Category and hero action hover." },
+      { "name": "product-image", "value": "transform .8s cubic-bezier(.16,1,.3,1)", "purpose": "Fine-pointer hover scale to 1.055 for catalog images and 1.035 for hero; disabled for touch and reduced motion." },
+      { "name": "hero-image-in", "value": "shop-image-in .45s ease-out", "purpose": "Opacity from .65 to 1 on manually selected hero image." }
+    ],
+    "breakpoints": [
+      { "name": "compact-desktop", "value": "(max-width: 1200px) and (min-width: 801px)" },
+      { "name": "stacked", "value": "(max-width: 800px)" },
+      { "name": "single-product-column", "value": "(max-width: 520px)" },
+      { "name": "narrow-navigation", "value": "(max-width: 360px)" }
+    ],
+    "accessibility": {
+      "focus": "2px solid #226d89; outline-offset: 4px; search wrapper offset: 2px",
+      "modal": "Native showModal, autofocus close button, Escape/backdrop dismissal, body scroll lock, restore opening-element focus on cleanup.",
+      "reducedMotion": "Animations and transitions disabled; category scroll is instant.",
+      "status": "Search count, cart additions and quantity values announced."
+    },
+    "catalog": {
+      "source": "src/lib/shop-catalog.js",
+      "illustrative": true,
+      "currency": "BRL",
+      "locale": "pt-BR",
+      "priceUnit": "integer centavos",
+      "images": ["/shop/camiseta.jpg", "/shop/garrafa.jpg", "/shop/bolsa.jpg", "/shop/caneca.jpg", "/shop/caderno.jpg", "/shop/bone.jpg"],
+      "externalProvenance": "Not supplied by the three implementation sources; no licensing or photographer attribution inferred."
+    },
+    "cart": {
+      "storageKey": "drainmaster-shop-cart-v1",
+      "storedFields": ["id", "option", "quantity"],
+      "validation": "Known IDs, allowed options, unique ID/option pairs, integer quantities 1–20; malformed storage returns empty, extra fields stripped.",
+      "limits": "Per-line cap 20; storage failure falls back to in-memory use. Simulation creates no order, takes no payment and does not clear the cart. No delivery, stock or commerce integration."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width product/cart action with added-state appearance.",
+      "html": "<button class=\"ds-primary\">Adicionar ao carrinho <span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-primary{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 18px;border:0;border-radius:9px;background:#0f1c34;color:#fff;font:500 14px/1.5 'Outfit',sans-serif;cursor:pointer}.ds-primary:hover{background:#203d5f}.ds-primary:focus-visible{outline:2px solid #226d89;outline-offset:4px}.ds-primary:disabled{background:#d6eaf4;color:#0f1c34;cursor:default}"
+    },
+    {
+      "name": "Category shortcut",
+      "kind": "button",
+      "refersTo": "category",
+      "description": "Flat rounded filter; selected state exposes aria-pressed.",
+      "html": "<button class=\"ds-category\" aria-pressed=\"true\">Vestuário <span aria-hidden=\"true\">↗</span></button>",
+      "css": ".ds-category{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px 20px;border:0;border-radius:12px;background:#eaf0f4;color:#0f1c34;text-align:left;font:14px/1.5 'Outfit',sans-serif;cursor:pointer;transition:background .18s ease}.ds-category:hover{background:#d9e9f2}.ds-category[aria-pressed=true]{background:#d6eaf4}.ds-category:focus-visible{outline:2px solid #226d89;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-category{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "overview": "Surface-specific record of the selected Hanssen composition with DrainMaster homepage typography and blue palette; does not replace root authentication design documentation.",
+    "keyCharacteristics": ["Sticky photograph and equal desktop columns", "Rounded modules and cut-out labels", "Responsive catalog", "Explicit demo shopping flow"],
+    "rules": [],
+    "dos": ["Preserve demo disclosures and modal focus behavior.", "Keep persisted cart data validated."],
+    "donts": ["Do not imply actual sales, stock, payment or shipping availability.", "Do not promote this surface composition into authentication guidance."]
+  }
+}

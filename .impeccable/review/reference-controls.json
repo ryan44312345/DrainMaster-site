@@ -1,0 +1,44 @@
+[
+  {
+    "tag": "FIELDSET",
+    "label": "Slideshow pagination controls",
+    "role": null,
+    "text": "",
+    "html": "<fieldset style=\"display:flex;justify-content:space-between;align-items:center;position:absolute;pointer-events:none;user-select:none;top:0;left:0;right:0;bottom:0;border:0;padding:0;margin:0\" aria-label=\"Slideshow pagination controls\" class=\"framer-"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Previous",
+    "role": null,
+    "text": "",
+    "html": "<button type=\"button\" aria-label=\"Previous\" tabindex=\"0\" style=\"border:none;display:block;place-content:center;place-items:center;overflow:hidden;background:transparent;cursor:pointer;margin:0;padding:0;background-color:rgba(14, 16, 17, 0.2);width:40"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Next",
+    "role": null,
+    "text": "",
+    "html": "<button type=\"button\" aria-label=\"Next\" tabindex=\"0\" style=\"border:none;display:block;place-content:center;place-items:center;overflow:hidden;background:transparent;cursor:pointer;margin:0;padding:0;background-color:rgba(14, 16, 17, 0.2);width:40px;h"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Scroll to page 1",
+    "role": null,
+    "text": "",
+    "html": "<button aria-label=\"Scroll to page 1\" type=\"button\" style=\"border:none;display:flex;place-content:center;place-items:center;overflow:hidden;background:transparent;cursor:pointer;margin:0;padding:10px 5px 10px 10px\"><div style=\"border-radius:50%;backg"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Scroll to page 2",
+    "role": null,
+    "text": "",
+    "html": "<button aria-label=\"Scroll to page 2\" type=\"button\" style=\"border:none;display:flex;place-content:center;place-items:center;overflow:hidden;background:transparent;cursor:pointer;margin:0;padding:10px 5px 10px 5px\"><div style=\"border-radius:50%;backgr"
+  },
+  {
+    "tag": "BUTTON",
+    "label": "Scroll to page 3",
+    "role": null,
+    "text": "",
+    "html": "<button aria-label=\"Scroll to page 3\" type=\"button\" style=\"border:none;display:flex;place-content:center;place-items:center;overflow:hidden;background:transparent;cursor:pointer;margin:0;padding:10px 10px 10px 5px\"><div style=\"border-radius:50%;backg"
+  }
+]
