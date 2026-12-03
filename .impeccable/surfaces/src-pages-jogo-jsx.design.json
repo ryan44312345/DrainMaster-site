@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:09:54.759Z",
+  "title": "Design System: DrainMaster /jogo",
+  "extensions": {
+    "scope": "/jogo",
+    "frontmatterSource": ".impeccable/surfaces/src-pages-jogo-jsx.md",
+    "sources": [
+      "src/components/GameStory.jsx",
+      "src/components/game-story.css",
+      "src/pages/Jogo.jsx",
+      "src/pages/game.css",
+      "src/components/Header.jsx",
+      "public/story/sources.json"
+    ],
+    "motion": [
+      {
+        "name": "scroll-seeking",
+        "value": "round(progress * (round(duration * 24) - 1)) / 24",
+        "purpose": "Paused seeking using original24fps frame grid; no interpolated frames. Original web preparation restored at user request; smooth scrolling retained."
+      },
+      {
+        "name": "chapter-transition",
+        "value": "opacity 0–1; translateY 24px–0; local progress fade width .16",
+        "purpose": "Four chapters follow the same scroll progress; inactive content is inert and aria-hidden."
+      },
+      {
+        "name": "story-progress",
+        "value": "scaleX(--story-progress), origin left",
+        "purpose": "A 3px cyan indicator follows the video position."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis duration .9s; anchor offset -80px",
+        "purpose": "Smooth page scrolling synchronized with ScrollTrigger; native reduced motion; paused in fullscreen; cleaned up on route exit."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "story-mobile",
+        "value": "(max-width: 600px)"
+      },
+      {
+        "name": "game-stacked",
+        "value": "(max-width: 700px)"
+      }
+    ],
+    "accessibility": {
+      "focus": "3px solid var(--color-brand-accent); outline-offset: 5px",
+      "reducedMotion": "No scroll-to-time mapping; native video controls; all chapter text in normal flow. Header clearance is padding-top:72px on the stage, not padding or margin on the video.",
+      "videoFailure": "Static text, status message and direct-game access.",
+      "fullscreen": "Parent container controlled by the page button; iframe automatic fullscreen denied.",
+      "gameLoading": "IntersectionObserver threshold .1; explicit load button remains available."
+    },
+    "media": {
+      "manifest": "public/story/sources.json",
+      "video": "/story/game-history.mp4",
+      "poster": "/story/poster.jpg",
+      "attribution": "Extracted from the supplied Godot export; original author not identified. Fictional scenery, not documentary footage.",
+      "encoding": "Original24fps,1280x720,CRF22 H264, keyframe every6frames, no interpolation or scaling."
+    }
+  },
+  "components": [
+    {
+      "name": "Entrar na partida",
+      "kind": "button",
+      "description": "Ação do último capítulo para a seção do jogo.",
+      "html": "<a class=\"ds-game-play\" href=\"#partida\">Ir para a partida</a>",
+      "css": ".ds-game-play{display:inline-flex;align-items:center;gap:28px;padding:14px 20px;border-radius:10px;background:var(--color-brand-highlight,#FFCAAF);color:var(--color-brand-text,#0F1C34);font:600 16px/1.5 'Outfit',sans-serif;text-decoration:none}.ds-game-play:hover{background:var(--color-brand-accent,#57BEE6)}.ds-game-play:focus-visible{outline:3px solid var(--color-brand-accent,#57BEE6);outline-offset:5px}"
+    },
+    {
+      "name": "Guia da coleta",
+      "kind": "custom",
+      "description": "Ajuda nativa na página, delimitada por linhas em vez de modal.",
+      "html": "<details class=\"ds-game-guide\"><summary>Como funciona a coleta</summary><p>Adquira seu primeiro barco para começar a limpeza.</p></details>",
+      "css": ".ds-game-guide{border-top:1px solid #d2dfe8;border-bottom:1px solid #d2dfe8;color:var(--color-brand-text,#0F1C34);font-family:'Outfit',sans-serif}.ds-game-guide summary{cursor:pointer;padding:24px 0;font-size:20px;font-weight:600}.ds-game-guide p{padding:8px 0 24px;color:#526779;line-height:1.6}.ds-game-guide summary:focus-visible{outline:3px solid var(--color-brand-accent,#57BEE6);outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A história avança com a rolagem.",
+    "overview": "O vídeo original apresenta a transformação do rio antes da partida. Tipografia e paleta vêm da home, com header e footer compartilhados.",
+    "keyCharacteristics": [
+      "Vídeo original como superfície contínua",
+      "Busca reversível sem autoplay",
+      "Partida e ajuda acessíveis após a história"
+    ],
+    "rules": [
+      {
+        "name": "Quadro parado",
+        "body": "Sem mudança na rolagem, o instante do vídeo permanece estável.",
+        "section": "components"
+      },
+      {
+        "name": "Continuidade tipográfica",
+        "body": "A narrativa conserva as funções de Playfair Display e Outfit da home.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Preservar acesso direto à partida e movimento reduzido.",
+      "Registrar a origem dos arquivos de mídia."
+    ],
+    "donts": [
+      "Não apresentar cenário fictício como filmagem real.",
+      "Não anunciar sincronização de progresso como concluída."
+    ]
+  }
+}

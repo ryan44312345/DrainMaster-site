@@ -1,0 +1,69 @@
+{
+  "title": "Nova pagina do jogo",
+  "question": "Qual composicao voce prefere? Fontes, cores, header e footer seguem a home em todas.",
+  "options": [
+    {
+      "id": "jogo-amplo",
+      "label": "Jogo em primeiro plano",
+      "thesis": "Uma abertura curta leva direto a uma tela de jogo ampla, com o guia abaixo.",
+      "viewport": "Titulo serifado grande a esquerda, objetivo e acesso ao jogo a direita; jogo ocupa a largura logo abaixo.",
+      "risk": "As instrucoes ficam abaixo do jogo.",
+      "comp": ".impeccable/mocks/decision/jogo-amplo.png",
+      "palette": [
+        "#0F1C34",
+        "#57BEE6",
+        "#F7FAFC",
+        "#FFCAAF"
+      ],
+      "materials": [
+        "Playfair Display",
+        "Outfit",
+        "Componentes da home"
+      ]
+    },
+    {
+      "id": "guia-lateral",
+      "label": "Jogo com guia ao lado",
+      "thesis": "O jogo e as instrucoes dividem a tela, para consultar o guia sem sair da partida.",
+      "viewport": "Jogo ocupa dois tercos da largura; guia compacto e estado da conta ficam na lateral.",
+      "risk": "O jogo fica menor em monitores estreitos.",
+      "comp": ".impeccable/mocks/decision/guia-lateral.png",
+      "palette": [
+        "#0F1C34",
+        "#57BEE6",
+        "#F7FAFC",
+        "#FFCAAF"
+      ],
+      "materials": [
+        "Playfair Display",
+        "Outfit",
+        "Componentes da home"
+      ]
+    },
+    {
+      "id": "palco",
+      "label": "Palco para a partida",
+      "thesis": "Uma faixa azul continua enquadra o jogo; objetivo e ajuda aparecem depois.",
+      "viewport": "Nome grande em Playfair Display acima do jogo centralizado em fundo azul escuro, sem coluna lateral.",
+      "risk": "A abertura ocupa mais altura antes do conteudo educativo.",
+      "comp": ".impeccable/mocks/decision/palco.png",
+      "palette": [
+        "#0F1C34",
+        "#57BEE6",
+        "#F7FAFC",
+        "#FFCAAF"
+      ],
+      "materials": [
+        "Playfair Display",
+        "Outfit",
+        "Componentes da home"
+      ]
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  }
+}

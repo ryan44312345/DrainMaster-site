@@ -68,11 +68,12 @@ export default function AuthScreen({ register = false }) {
       if (register) {
         await authApi.register({ name: String(values.get('name')).trim(), email, password });
         form.reset();
-        navigate('/login', { replace: true, state: { registered: true, email } });
+        navigate('/login', { replace: true, state: { registered: true, email, from: location.state?.from } });
       } else {
         await login({ email, password });
         form.reset();
-        navigate('/jogo');
+        const from = location.state?.from;
+        navigate(typeof from === 'string' && /^\/comunidade(?:[/?]|$)/.test(from) ? from : '/jogo');
       }
     } catch (failure) {
       setError(failure.message);

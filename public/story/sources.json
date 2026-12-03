@@ -1,0 +1,10 @@
+{
+  "origin": "Existing project Godot export: public/drainmaster-game/Jogo.pck",
+  "resource": "res://videos/Animated_river_landscape_transformation_sequence._20261015090004.ogv",
+  "sourceSha256": "bc2b74c5b9bc60cb13c5f4e5aee00493781135394be3e4c5e008d8a14b9bf296",
+  "assets": {
+    "game-history.mp4": "Original 24 fps frames restored without interpolation or scaling; silent 1280x720 H.264 web adaptation, CRF22, keyframe every6frames. Same preparation as the initial story video.",
+    "poster.jpg": "First frame extracted from the same story video."
+  },
+  "attribution": "Original author not identified by the supplied export. No new authorship claim."
+}

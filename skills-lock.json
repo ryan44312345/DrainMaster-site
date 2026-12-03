@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
+    "antialgorithm": {
+      "commit": "573a3f0d07f40d5ed36ca72d6e36a3149e4edd59",
+      "computedHash": "da33abdf398b26ba0da65e47f8cc55ba6f04ebbf7ea659d65059a357c4ea8991",
+      "skillPath": "SKILL.md",
+      "source": "mankidev/antialgorithm",
+      "sourceType": "github"
+    },
     "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
+      "computedHash": "14140a780d2e49ed918757211495238e9bf7e24885938056638838a7382d6b6d",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "88ee50d100ae257005992819f12cd350198c150723f24fb8c78e9f87ba415095"
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

@@ -14,7 +14,10 @@ async function request(path, { token, body, method = 'GET' } = {}) {
       cache: 'no-store',
       credentials: 'omit',
     });
-  } catch {
+  } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      throw new Error('O servidor demorou para responder. Tente novamente em instantes.');
+    }
     throw new Error('Não foi possível conectar ao servidor. Tente novamente em instantes.');
   }
   const data = await response.json().catch(() => null);

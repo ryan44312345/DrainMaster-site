@@ -37,6 +37,16 @@ O Vite encaminha `/api` para `http://localhost:3000`. Se mudar a porta da API, a
 
 ## Design e fotografia
 
+### História por rolagem em `/jogo`
+
+A abertura usa o vídeo original já contido em `public/drainmaster-game/Jogo.pck`, convertido para `public/story/game-history.mp4` (10 segundos, 1280×720, 24 fps, sem áudio). A pedido do usuário, foi restaurada a preparação inicial: sem interpolação, sem redimensionamento, CRF22 e keyframes a cada seis quadros. A origem e o hash do recurso estão em `public/story/sources.json`; o autor original não foi identificado pelo export fornecido. Não se trata de uma filmagem de Caraguatatuba.
+
+`GameStory.jsx` mantém o vídeo pausado e usa GSAP ScrollTrigger para buscar o instante correspondente à posição da página. Rolar para cima retrocede a sequência. Lenis suaviza a rolagem da página e as âncoras, sem capturar a interação dentro do jogo; é pausado em tela cheia e removido ao sair da rota. Quatro textos acompanham o vídeo antes da partida. O botão antecipado “Ir direto ao jogo” foi removido; a ação final continua disponível ao concluir a história. Com movimento reduzido, a rolagem é nativa, o vídeo recebe controles e os textos ficam no fluxo normal. Se o vídeo falhar, o jogo continua acessível.
+
+Os arquivos prontos entram no build normalmente; não é necessário instalar FFmpeg para executar o site. Para regenerar o MP4 e o poster a partir do PCK, use `node scripts/prepare-story-video.mjs` com FFmpeg no PATH, ou informe o caminho do executável como argumento. A conversão preserva os 24 fps originais; a sincronização busca os instantes desses quadros, sem repetir buscas pelo mesmo quadro. O poster tem metadados de procedência incorporados. Lenis e os textos sincronizados permanecem na página.
+
+O iframe do Godot só é carregado quando a área da partida entra na tela. `focusCanvas` foi desativado no HTML do export para impedir captura automática do foco; clicar no jogo continua permitindo interação. Um novo export do Godot deve preservar esse ajuste. Tela cheia é controlada pelo botão da página, que expande o contêiner inteiro; o iframe não pode entrar automaticamente em tela cheia durante a inicialização. A ponte de progresso existente foi mantida, mas a sincronização continua dependente da implementação do protocolo no jogo.
+
 O peixe decorativo a direita foi extraido do SVG `Ficha de Personagem Peixe Esqueleto.svg` fornecido pelo usuario. O arquivo `src/assets/auth/peixe-esqueleto.svg` contem apenas o peixe principal, sem o restante da ficha, com fundo transparente. A origem esta registrada no arquivo JSON ao lado do SVG.
 
 O peixe atual usa `FishMascot`: virado para a esquerda, com pupila acompanhando o ponteiro em toda a pagina. A derivacao `peixe-esqueleto-interativo.svg` separa a pupila e limita seu movimento ao olho. O SVG estatico original permanece preservado. A animacao respeita a preferencia por movimento reduzido.

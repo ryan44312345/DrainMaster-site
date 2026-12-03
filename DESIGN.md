@@ -45,6 +45,16 @@ components:
 
 # Design System: DrainMaster — autenticação
 
+## Tipografia compartilhada com a home
+
+Header e footer também são compartilhados: `SiteLayout.jsx` envolve as rotas de loja, autenticação, conta, recuperação, administração e 404. Home e jogo reutilizam os mesmos componentes em suas composições existentes. A variante `solid` do Header mantém contraste nas páginas claras e reserva 72px acima do conteúdo; a loja usa sticky com top de 84px. O footer comum fica após a loja inteira. Links de seção apontam para a home. Newsletter permanece desabilitada até haver integração de envio.
+
+Atualização solicitada pelo usuário: todas as rotas compartilham a hierarquia tipográfica da home. Os elementos h1 e h2 herdam Playfair Display, peso 700, entrelinha 1.2 e tracking -.025em de `src/index.css`; h3 e demais subtítulos, corpo, navegação e formulários usam Outfit. Os tamanhos e espaçamentos responsivos de cada página permanecem. Esta decisão substitui as referências abaixo a Outfit como única família da autenticação. Cores, layout, fotografia e funcionalidades não mudam por esta decisão.
+
+### Página do jogo
+
+`/jogo` segue a composição definida pelo usuário: vídeo original da história controlado pela rolagem, textos durante a sequência e partida ao final. Reutiliza Playfair Display, Outfit, a paleta da home e os componentes compartilhados de header/footer. O registro visual, os estados de movimento reduzido, os controles e a procedência da mídia estão em [`.impeccable/surfaces/src-pages-jogo-jsx.md`](.impeccable/surfaces/src-pages-jogo-jsx.md), com extensões no sidecar do mesmo escopo. Essas regras pertencem à página do jogo; não substituem os tokens de autenticação deste documento.
+
 ## Overview
 
 Este documento descreve somente `/login` e `/cadastro`, implementados em `src/components/auth/AuthScreen.jsx` e `auth.css`. Não redefine a identidade da landing page nem do jogo; os tokens globais em `src/index.css` continuam independentes desta superfície.

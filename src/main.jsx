@@ -10,6 +10,8 @@ import Account from './pages/Account.jsx';
 import Jogo from './pages/Jogo.jsx'
 import NotFound from './pages/NotFound.jsx';
 import Shop from './pages/Shop.jsx';
+import SiteLayout from './components/SiteLayout.jsx';
+import Community, { CommunityDiscussion } from './pages/Community.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 
 createRoot(document.getElementById('root')).render(
@@ -18,14 +20,18 @@ createRoot(document.getElementById('root')).render(
     <AuthProvider>
     <Routes>
       <Route path="/" element={<App />} />
+      <Route path='/jogo' element={<Jogo/>}></Route>
+      <Route element={<SiteLayout />}>
       <Route path="/loja" element={<Shop />} />
+      <Route path="/comunidade" element={<Community />} />
+      <Route path="/comunidade/:id" element={<CommunityDiscussion />} />
       <Route path='/cadastro' element={<Cadastro/>}></Route>
       <Route path='/login' element={<Login/>}></Route>
-      <Route path='/jogo' element={<Jogo/>}></Route>
       <Route path="/admin" element={<Admin />} />
       <Route path="/perfil" element={<Account />} />
       <Route path="/recuperar-senha" element={<Account recovery />} />
       <Route path="*" element={<NotFound />} />
+      </Route>
     </Routes>
     </AuthProvider>
     </BrowserRouter>

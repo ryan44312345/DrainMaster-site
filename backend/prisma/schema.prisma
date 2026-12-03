@@ -24,6 +24,10 @@ model User {
   resetExpires DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  communityPosts CommunityPost[]
+  communityComments CommunityComment[]
+  communityPostVotes CommunityPostVote[]
+  communityCommentVotes CommunityCommentVote[]
 
   @@map("users")
 }
@@ -70,4 +74,62 @@ model ShopItem {
 
   @@index([isActive, requiredLevel])
   @@map("shop_items")
+}
+
+model CommunityPost {
+  id String @id @default(uuid()) @db.Char(36)
+  authorId String @db.Char(36)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  topic String @db.VarChar(24)
+  title String @db.VarChar(160)
+  body String @db.Text
+  score Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  comments CommunityComment[]
+  votes CommunityPostVote[]
+  @@index([topic, createdAt])
+  @@index([score, createdAt])
+  @@map("community_posts")
+}
+
+model CommunityComment {
+  id String @id @default(uuid()) @db.Char(36)
+  postId String @db.Char(36)
+  post CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId String @db.Char(36)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parentId String? @db.Char(36)
+  parent CommunityComment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  replies CommunityComment[] @relation("CommentReplies")
+  body String @db.Text
+  deleted Boolean @default(false)
+  score Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  votes CommunityCommentVote[]
+  @@index([postId, createdAt])
+  @@map("community_comments")
+}
+
+model CommunityPostVote {
+  userId String @db.Char(36)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId String @db.Char(36)
+  post CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  value Int @db.SmallInt
+  @@id([userId, postId])
+  @@index([postId])
+  @@map("community_post_votes")
+}
+
+model CommunityCommentVote {
+  userId String @db.Char(36)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  commentId String @db.Char(36)
+  comment CommunityComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  value Int @db.SmallInt
+  @@id([userId, commentId])
+  @@index([commentId])
+  @@map("community_comment_votes")
 }

@@ -13,7 +13,11 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.cjs\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.cjs\""
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.cjs\"",
+    "migrate": "node scripts/migrate.js",
+    "seed": "npm run db:deploy && npm run build && node seed.js",
+    "setup": "npm run seed",
+    "studio": "prisma studio"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -43,7 +47,7 @@
     "@types/node": "^24.0.0",
     "@types/nodemailer": "^8.0.2",
     "prettier": "^3.10.1",
-    "prisma": "^7.0.0",
+    "prisma": "^7.10.1",
     "typescript": "^5.9.0"
   }
 }

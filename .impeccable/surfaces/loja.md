@@ -8,7 +8,7 @@ colors:
   muted: "#526779"
   accent: "#57bee6"
   line: "#d2dfe8"
-  selected: "#d6eaf4"
+  selected: "#57bee6"
   panel-hover: "#d9e9f2"
   primary-hover: "#203d5f"
   focus: "#226d89"
@@ -21,14 +21,14 @@ typography:
     lineHeight: 1.5
   headline:
     fontFamily: "Playfair Display, serif"
-    fontSize: "24px"
-    fontWeight: 400
+    fontSize: "30px"
+    fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-.025em"
   product-title:
     fontFamily: "Playfair Display, serif"
     fontSize: "32px"
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-.025em"
 rounded:
@@ -61,6 +61,18 @@ components:
 ---
 
 # Design System: DrainMaster /loja
+
+## Ajuste de identidade solicitado
+
+Correção do header no scroll: a loja habilita `scrollEffect` no Header compartilhado. Após 50px, aplica a mesma transparência, blur, padding e transição de 400ms da home; ao retornar ao topo recupera o fundo sólido. Quando o footer escuro alcança o header, texto e botão passam ao tratamento claro. O sticky do destaque permanece intacto.
+
+Header e footer comuns solicitados posteriormente: a rota é envolvida por `SiteLayout`; a navegação global substitui a marca e os links no canto do destaque, que conserva o botão do carrinho e filtros móveis. O footer específico foi substituído pelo footer compartilhado após a composição inteira; aviso demonstrativo continua no catálogo. O destaque permanece sticky em top 84px e altura `calc(100dvh - 96px)`, respeitando o header fixo. Testado em 1440px, 900px e 390px sem overflow horizontal; carrinho e menu móvel funcionais.
+
+A loja acompanha a home sem alterar a composição nem o comportamento de rolagem. Tokens de fundo, texto, ciano e pêssego referenciam as variáveis globais de `src/index.css`. Introdução e rodapé agora usam azul escuro; seleção de categoria e contador usam ciano; controles de adicionar usam pêssego. O rodapé tem texto secundário claro e links com hover claro.
+
+Outfit com peso 800 identifica a marca no cabeçalho, como na navegação da home. Playfair Display em peso 700 identifica título, catálogo, detalhes e carrinho. No rodapé, a marca usa Playfair Display em itálico e ciano, como na home. O título inicial tem 30px no desktop; os tamanhos responsivos existentes são preservados. Os parágrafos e controles continuam em Outfit.
+
+Verificação desta alteração: build de produção aprovado; capturas reais em 1440×1000 e 390×844 em `.impeccable/review/loja-desktop.png` e `loja-mobile.png`; sem overflow horizontal; destaque sticky permaneceu na mesma posição após scroll de 850px. Produto, adição ao carrinho, abertura do carrinho, Escape e menu móvel exercitados em Chrome. Detector automático sem achados determinísticos em CSS. Estas regras substituem os pesos, cores de seleção e tratamentos de introdução/rodapé descritos no registro anterior abaixo.
 
 ## Overview
 

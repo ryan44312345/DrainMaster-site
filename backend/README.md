@@ -9,7 +9,7 @@ npm.cmd ci
 npm.cmd --prefix backend ci
 Copy-Item backend/.env.example backend/.env
 # Preencha DATABASE_URL e JWT_SECRET no arquivo local; não versione segredos.
-npm.cmd --prefix backend run db:deploy
+npm.cmd --prefix backend run setup
 npm.cmd --prefix backend run dev
 # Em outro terminal:
 npm.cmd run dev
@@ -20,6 +20,26 @@ DATABASE_URL usa `mysql://USUARIO:SENHA@localhost:3306/drainmaster`. Crie o banc
 A migração `20261112000000_account_security` é aditiva e mantém usuários existentes. Não foi aplicada nesta entrega: esta cópia não contém `.env` com credenciais. Os testes usam persistência simulada, inclusive o contrato HTTP com servidor NestJS real.
 
 ## Rotas
+
+### Comandos simplificados
+
+Se a recuperação de senha falhar, confirme que a API está em execução. O envio SMTP tem limites de conexão, saudação e inatividade de 5 segundos; falhas de envio retornam HTTP 503. A interface distingue tempo de resposta esgotado de falha de conexão. Redes que bloqueiam as portas SMTP podem impedir o envio mesmo com credenciais corretas. Alterações no `.env` exigem reiniciar a API.
+
+Execute dentro de `backend` (`cd backend`). No PowerShell, use `npm.cmd` se `npm` estiver bloqueado.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run setup` | Aplica migrações sem reset, compila e executa o seed |
+| `npm run migrate` | Solicita confirmação, apaga TODOS os dados do banco configurado, reaplica migrações, compila e executa o seed |
+| `npm run seed` | Aplica migrações pendentes sem reset, compila e insere exemplos ausentes, preservando registros existentes |
+| `npm run dev` | Compila e inicia a API |
+| `npm run studio` | Abre o editor visual do banco |
+| `npm run db:migrate -- --name nome_da_alteracao` | Cria uma migração durante o desenvolvimento |
+| `npm run db:deploy` | Aplica migrações existentes sem seed e sem reset |
+
+`seed.js` cria seis contas fictícias (admin, iniciante, jogador, avancado, desativado e bloqueado em `example.com`) e oito itens do jogo. Senha de demonstração: `DrainMasterDemo2026!`. Não cria saves nem fixtures do carrinho; para esses exemplos adicionais, consulte o mockup SQL. Contas e itens existentes não são sobrescritos. O bloqueio da conta bloqueada dura 15 minutos a partir da criação.
+
+Configure `backend/.env` e disponibilize o MySQL antes de executar. O seed e o reset são bloqueados com `NODE_ENV=production`. Em produção, use `db:deploy`, `build` e `start`. O comando `dev` nunca reseta o banco. Para executar os comandos a partir da raiz, use `npm.cmd --prefix backend run NOME_DO_COMANDO`.
 
 ### Tabela preparada para a loja
 

@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { GameModule } from './game/game.module';
 import { AdminModule } from './admin/admin.module';
+import { CommunityModule } from './community/community.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { AdminModule } from './admin/admin.module';
     UsersModule,
     GameModule,
     AdminModule,
+    CommunityModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

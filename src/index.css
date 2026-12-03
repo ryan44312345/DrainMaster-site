@@ -32,11 +32,34 @@
   body {
     @apply font-outfit bg-brand-primary text-brand-text overflow-x-hidden leading-relaxed;
   }
+
+  /* Mesmas funções tipográficas da home em todas as rotas. */
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-outfit);
+    font-weight: 600;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--font-outfit);
+  }
   
   html {
     scroll-behavior: smooth;
   }
 }
+
+.site-page-content { padding-top: 72px; }
+.site-page-content > .auth-page { min-height: calc(100svh - 72px); }
+.site-header { min-height: 64px; }
+.site-header :focus-visible, #contato :focus-visible { outline: 3px solid var(--color-brand-accent); outline-offset: 4px; }
 
 @layer utilities {
   .glass-panel {

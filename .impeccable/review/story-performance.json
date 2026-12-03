@@ -1,0 +1,16 @@
+{
+  "context": "Local Chrome headless desktop, source60fps all-intra,120 controlled scroll increments at40ms. Steady excludes first second of media. Not a physical-device guarantee.",
+  "before": {
+    "sourceFps": 24,
+    "presentedFrames": 111,
+    "maxGapMs": 317,
+    "gapsOver120": 2
+  },
+  "after": {
+    "presentedFrames": 115,
+    "steadyMaxGapMs": 67,
+    "steadyP95GapMs": 50,
+    "steadyGapsOver120": 0,
+    "paused": true
+  }
+}

@@ -10,7 +10,7 @@ const { AuthService } = require('../dist/src/auth/auth.service');
 const { AuthGuard } = require('../dist/src/auth/guards/auth.guard');
 const { LoginDto } = require('../dist/src/auth/dto/login.dto');
 const { RegisterDto } = require('../dist/src/auth/dto/register.dto');
-const { validateEnv } = require('../dist/src/config');
+const { validateEnv } = require('../dist/src/config/env.validation');
 const { Prisma } = require('../dist/src/generated/prisma/client');
 
 const pipe = new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true });

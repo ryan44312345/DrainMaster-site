@@ -1,0 +1,39 @@
+  return <div className="game-page">
+    <Header />
+    <main>
+      <GameStory />
+      <section id="partida" className="game-session" aria-labelledby="game-session-heading">
+        <div className="game-session-heading">
+          <div><h2 id="game-session-heading">Comece pelo cais.</h2><p>Compre um barco, recolha os resíduos e use a venda da coleta para ampliar sua frota.</p></div>
+          <a href="#guia-coleta">Consultar o guia <ArrowDown size={17} /></a>
+        </div>
+        <div ref={gameContainer} className="game-canvas">
+          <iframe ref={frame} key={user?.id || 'guest'} src="/drainmaster-game/Jogo.html"
+            title="DrainMaster — jogo de drenagem" loading="lazy"
+            allow="autoplay; fullscreen; gamepad" allowFullScreen />
+          <button type="button" onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'}
+            title={isFullscreen ? 'Sair da tela cheia' : 'Entrar em tela cheia'} className="game-fullscreen">
+            {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+          </button>
+        </div>
+        <div className="game-session-status">
+          <p role="status">{saveStatus || (user ? `${user.name}, sua conta está conectada.` : 'Você está jogando como visitante.')}</p>
+          {!user && <Link to="/login">Entrar na conta <ArrowUpRight size={17} /></Link>}
+        </div>
+        <p className="game-save-note">O salvamento na conta depende da integração do jogo com o site. Esta versão do jogo ainda não confirma a sincronização.</p>
+        <details id="guia-coleta" className="game-guide">
+          <summary>Como funciona a coleta</summary>
+          <div className="game-guide-content">
+            <h3>Do primeiro barco à próxima viagem</h3>
+            <ol>{etapas.map(etapa => <li key={etapa.titulo}><strong>{etapa.titulo}</strong><p>{etapa.texto}</p></li>)}</ol>
+          </div>
+        </details>
+        <div className="game-home-links"><a href="/#problemas">Entenda os alagamentos <ArrowUpRight size={20} /></a><a href="/#solucoes">Conheça as soluções <ArrowUpRight size={20} /></a></div>
+      </section>
+    </main>
+    <Footer />
+  </div>;
+};
+
+export default Jogo;

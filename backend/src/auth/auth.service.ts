@@ -9,6 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes } from 'node:crypto';
 import * as nodemailer from 'nodemailer';
+import { parseConnectionUrl } from 'nodemailer/lib/shared';
 import * as argon2 from 'argon2';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -129,7 +130,15 @@ export class AuthService implements OnModuleInit {
         data: { resetHash, resetExpires: new Date(Date.now() + 900000) },
       });
       try {
-        await nodemailer.createTransport(smtp).sendMail({
+        // Set options on the transport: createTransport's second argument contains
+        // message defaults and does not configure connection timeouts.
+        const transport = nodemailer.createTransport({
+          ...parseConnectionUrl(smtp),
+          connectionTimeout: 5000,
+          greetingTimeout: 5000,
+          socketTimeout: 5000,
+        });
+        await transport.sendMail({
           from,
           to: email,
           subject: 'Redefinir senha - DrainMaster',

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 import imgBgFloresta from '../assets/image.png';
 
 const Footer = () => {
@@ -28,9 +29,10 @@ const Footer = () => {
         <div>
           <h4 className="text-brand-accent text-base font-semibold mb-5">Navegação</h4>
           <ul className="list-none space-y-3">
-            <li><a href="#hero" className="text-white/70 text-sm no-underline hover:text-white transition-colors">Início</a></li>
-            <li><a href="#historia" className="text-white/70 text-sm no-underline hover:text-white transition-colors">1967</a></li>
-            <li><a href="#problemas" className="text-white/70 text-sm no-underline hover:text-white transition-colors">Problemas</a></li>
+            <li><Link to="/comunidade" className="text-white/70 text-sm no-underline hover:text-white transition-colors">Comunidade</Link></li>
+            <li><a href="/#hero" className="text-white/70 text-sm no-underline hover:text-white transition-colors">Início</a></li>
+            <li><a href="/#historia" className="text-white/70 text-sm no-underline hover:text-white transition-colors">1967</a></li>
+            <li><a href="/#problemas" className="text-white/70 text-sm no-underline hover:text-white transition-colors">Problemas</a></li>
           </ul>
         </div>
         
@@ -77,16 +79,16 @@ const Footer = () => {
           <h4 className="text-brand-accent text-base font-semibold mb-3">Newsletter</h4>
           <div className="flex gap-2 mb-2">
             <input 
-              type="email" 
+              type="email" disabled aria-label="Newsletter indisponível" 
               placeholder="Seu e-mail" 
-              className="flex-1 bg-transparent border border-white/30 rounded-lg px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-brand-accent transition-colors"
+              className="min-w-0 flex-1 bg-transparent border border-white/30 rounded-lg px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-brand-accent transition-colors"
             />
-            <button className="bg-brand-accent cursor-pointer text-black font-bold text-sm px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
+            <button disabled title="Cadastro na newsletter ainda indisponível" className="bg-brand-accent cursor-pointer text-black font-bold text-sm px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
               Cadastrar
             </button>
           </div>
           <p className="text-white/40 text-xs leading-relaxed">
-            Receba atualizações sobre o projeto e ações de conscientização.
+            Cadastro na newsletter ainda indisponível.
           </p>
         </div>
       </div>

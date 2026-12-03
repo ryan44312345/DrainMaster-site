@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CircleDot, Menu, Minus, Plus, Search, ShoppingBag, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Minus, Plus, Search, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { CART_KEY, formatPrice, readCart, shopProducts } from '../lib/shop-catalog';
 import './shop.css';
@@ -156,7 +156,7 @@ export default function Shop() {
       <aside className="shop-featured" aria-label="Produtos em destaque">
         <div className="shop-hero">
           <img key={current.id} className={`shop-hero-image shop-hero-image--${current.id}`} src={current.image} alt={current.alt} fetchPriority="high" />
-          <header className="shop-nav"><Link to="/" className="shop-wordmark" aria-label="DrainMaster, página inicial"><CircleDot size={18} strokeWidth={3} /><span>DrainMaster</span></Link><nav aria-label="Navegação da loja" className="shop-desktop-nav"><a href="#catalogo" onClick={resetFilters}>Loja</a><Link to="/">O projeto</Link><Link to="/jogo">Jogar</Link></nav><button className="shop-nav-cart" onClick={() => setCartOpen(true)} aria-label={`Abrir carrinho, ${itemCount} itens`}><ShoppingBag size={16} /><span>{itemCount}</span></button></header>
+          <div className="shop-nav"><button className="shop-nav-cart" onClick={() => setCartOpen(true)} aria-label={`Abrir carrinho, ${itemCount} itens`}><ShoppingBag size={16} /><span>{itemCount}</span></button></div>
           <button className="shop-mobile-menu-button" aria-expanded={menuOpen} aria-controls="shop-mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={18} /> : <Menu size={18} />}<span>{menuOpen ? 'Fechar' : 'Menu'}</span></button>
           {menuOpen && <nav id="shop-mobile-menu" className="shop-mobile-menu" aria-label="Menu da loja">{categories.map(value => <button key={value} onClick={() => chooseCategory(value)}>{value}<ArrowUpRight size={18} /></button>)}<Link to="/">O projeto <ArrowUpRight size={18} /></Link><Link to="/jogo">Jogar <ArrowUpRight size={18} /></Link><Link to={user ? '/perfil' : '/login'}>{user ? 'Minha conta' : 'Entrar'} <ArrowUpRight size={18} /></Link><button onClick={() => { setCartOpen(true); setMenuOpen(false); }}>Carrinho ({itemCount}) <ShoppingBag size={18} /></button></nav>}
           <div className="shop-slide-arrows"><button aria-label="Produto em destaque anterior" onClick={() => setSlide((slide + featured.length - 1) % featured.length)}><ChevronLeft /></button><button aria-label="Próximo produto em destaque" onClick={() => setSlide((slide + 1) % featured.length)}><ChevronRight /></button></div>
@@ -182,7 +182,7 @@ export default function Shop() {
 
         <div className="shop-portal-links"><Link to="/">Conheça o projeto <ArrowUpRight size={17} /></Link><Link to="/jogo">Jogue DrainMaster <ArrowUpRight size={17} /></Link></div>
         <Link className="shop-account-link" to={user ? '/perfil' : '/login'}>{user ? 'Minha conta' : 'Entre na sua conta'} <ArrowUpRight size={17} /></Link>
-        <footer className="shop-footer"><div className="shop-footer-brand"><CircleDot size={36} strokeWidth={1.5} /><div><span>DrainMaster</span><p>Prevenção, memória e futuro.</p></div></div><div className="shop-footer-links"><div><h2>Explore</h2><Link to="/">O projeto</Link><a href="#catalogo" onClick={resetFilters}>A loja</a><Link to="/jogo">O jogo</Link></div><div><h2>Comunidade</h2><Link to={user ? '/perfil' : '/cadastro'}>{user ? 'Minha conta' : 'Criar conta'}</Link></div><div><h2>Sua seleção</h2><button onClick={() => setCartOpen(true)}>Carrinho ({itemCount})</button><button onClick={() => chooseCategory('Vestuário')}>Vestuário</button><button onClick={() => chooseCategory('Acessórios')}>Acessórios</button></div></div><div className="shop-footer-bottom"><span>© {new Date().getFullYear()} DrainMaster</span><span>Loja em demonstração</span></div><p className="shop-footer-note">Produtos, fotos e valores ilustrativos. Compras e pagamentos ainda não estão disponíveis.</p></footer>
+        <p className="shop-footer-note">Produtos, fotos e valores ilustrativos. Compras e pagamentos ainda não estão disponíveis.</p>
       </main>
     </div>
     <div className="shop-sr-only" role="status">{announcement}</div>
