@@ -1,0 +1,24 @@
+diff --git a/GameManger.gd b/GameManger.gd
+index 8f921e1..51ec860 100644
+--- a/GameManger.gd
++++ b/GameManger.gd
+@@ -40,9 +40,19 @@ var cena_depois_slides := "res://Cenas/Cidade2.tscn"
+ 
+ 
+ func _ready() -> void:
++	_corrigir_fonte()
+ 	carregar()
+ 
+ 
++## A FonteProjetoIntegrador não tem o caractere de espaço. No computador o Godot
++## usa uma fonte do sistema no lugar; no navegador não há fonte do sistema e cada
++## espaço vira um quadradinho. Usa a fonte padrão do Godot só para o que faltar.
++func _corrigir_fonte() -> void:
++	var fonte := load("res://fonte/FonteProjetoIntegrador.ttf") as Font
++	if fonte and ThemeDB.fallback_font and not fonte.fallbacks.has(ThemeDB.fallback_font):
++		fonte.fallbacks = fonte.fallbacks + [ThemeDB.fallback_font]
++
++
+ # ── Dinheiro ────────────────────────────────────────────────
+ 
+ func adicionar_dinheiro(valor) -> void:

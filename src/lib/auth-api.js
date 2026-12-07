@@ -44,4 +44,5 @@ export const authApi = {
   register: ({ name, email, password }) => request('auth/register', { method: 'POST', body: { name, email, password } }),
   login: ({ email, password }) => request('auth/login', { method: 'POST', body: { email, password } }),
   me: (token) => request('auth/me', { token }),
+  refresh: (token) => request('auth/refresh', { method: 'POST', token }),
 };

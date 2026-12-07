@@ -30,3 +30,17 @@ export async function communityApi(path, { token, method = 'GET', body, signal }
   if (!result) throw new Error('A comunidade retornou uma resposta inesperada.');
   return result;
 }
+
+export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+
+export async function uploadCommunityImage(file, token) {
+  if (!IMAGE_TYPES.includes(file.type)) throw new Error('Use uma imagem PNG, JPEG, WebP ou GIF.');
+  if (file.size > 3 * 1024 * 1024) throw new Error('A imagem deve ter até 3 MB.');
+  let response;
+  try {
+    response = await fetch(`${base}/community/images`, { method: 'POST', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(30000), headers: { Authorization: `Bearer ${token}`, 'Content-Type': file.type }, body: file });
+  } catch { throw new Error('Não foi possível enviar a imagem. Tente novamente.'); }
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.id) throw new Error(result?.message && typeof result.message === 'string' ? result.message : 'Não foi possível enviar a imagem.');
+  return result;
+}

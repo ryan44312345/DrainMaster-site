@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, ArrowUpRight, MessageSquare, PenLine, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Lock, MessageSquare, PenLine, RefreshCw, Search, Trash2, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { communityApi, communityTopics } from '../lib/community-api';
-import { Author, CommentForm, CommunityAside, CommunityLogin, PostForm, topicName, Votes } from '../components/community/CommunityParts';
+import { Author, CommentForm, CommunityGuidelines, CommunityLogin, CommunityTabs, PostForm, PostImage, ReplyGauge, topicName, Votes } from '../components/community/CommunityParts';
 import './community.css';
 
 function DeleteAction({ onDelete, label }) {
@@ -66,21 +66,34 @@ export default function Community() {
   }
 
   return <main className="community-page">
-    <header className="community-intro"><div><h1>Comunidade DrainMaster</h1><p>Coleta no jogo, drenagem na cidade. Um espaço para trocar experiências sobre o DrainMaster e Caraguatatuba.</p></div>{user ? <button className="community-primary" onClick={() => setComposer(true)}><PenLine size={18} />Nova discussão</button> : <CommunityLogin className="community-primary">Entrar para publicar</CommunityLogin>}</header>
-    <div className="community-layout">
-      <CommunityAside topic={topic} onTopic={value => filter('topic', value)} />
-      <section className="community-feed" aria-labelledby="community-feed-heading" aria-busy={loading}>
+    <header className="community-intro">
+      <div><p className="community-kicker">COMUNIDADE · CARAGUATATUBA</p><h1><span>Coleta no jogo,</span><span>drenagem na <em>cidade.</em></span></h1></div>
+      <div className="community-intro-side"><p>Dúvidas sobre as fases, estratégias de frota e o que acontece com a água quando chove em Caraguatatuba.</p>{user ? <button className="community-primary" onClick={() => setComposer(true)}><PenLine size={18} />Nova discussão</button> : <CommunityLogin className="community-primary">Entrar para publicar</CommunityLogin>}{user && <Link className="community-text-action" to="/comunidade/grupos"><Users size={16} />Grupos de amigos</Link>}</div>
+    </header>
+    
+    <div className="community-folder">
+      <CommunityTabs topic={topic} onTopic={value => filter('topic', value)} />
+      <section className="community-folder-body community-feed" aria-labelledby="community-feed-heading" aria-busy={loading}>
         {composer && user && <PostForm onCancel={() => setComposer(false)} onSubmit={async values => { const post = await communityApi('posts', { token, method: 'POST', body: values }); navigate(`/comunidade/${post.id}`); }} />}
-        <div className="community-feed-heading"><h2 id="community-feed-heading">{topic ? topicName(topic) : 'Todas as discussões'}</h2><button className="community-icon" aria-label="Atualizar discussões" disabled={loading} onClick={() => setReload(value => value + 1)}><RefreshCw size={18} /></button></div>
-        <form className="community-search" role="search" onSubmit={event => { event.preventDefault(); filter('q', search.trim()); }}><label className="community-sr-only" htmlFor="community-search">Buscar discussões</label><Search size={18} /><input id="community-search" type="search" maxLength={120} placeholder="Buscar uma dúvida ou conversa" value={search} onChange={event => setSearch(event.target.value)} /><button type="submit">Buscar</button></form>
-        <div className="community-feed-tools"><div className="community-sort" aria-label="Ordenar discussões">{[['recent', 'Recentes'], ['top', 'Mais votadas'], ['unanswered', 'Sem respostas']].map(([id, label]) => <button key={id} aria-pressed={sort === id} onClick={() => filter('sort', id)}>{label}</button>)}</div>{!loading && !error && <span>{feed.total} {feed.total === 1 ? 'discussão' : 'discussões'}</span>}</div>
+        <div className="community-feed-heading">
+          <h2 id="community-feed-heading">{topic ? topicName(topic) : 'Todas as discussões'}</h2>
+          <form className="community-search" role="search" onSubmit={event => { event.preventDefault(); filter('q', search.trim()); }}><label className="community-sr-only" htmlFor="community-search">Buscar discussões</label><Search size={18} /><input id="community-search" type="search" maxLength={120} placeholder="Buscar uma dúvida ou conversa" value={search} onChange={event => setSearch(event.target.value)} /><button type="submit">Buscar</button></form>
+        </div>
+        <div className="community-feed-tools"><div className="community-sort" aria-label="Ordenar discussões">{[['recent', 'Recentes'], ['top', 'Mais votadas'], ['unanswered', 'Sem respostas']].map(([id, label]) => <button key={id} aria-pressed={sort === id} onClick={() => filter('sort', id)}>{label}</button>)}</div><div className="community-feed-count">{!loading && !error && <span>{feed.total} {feed.total === 1 ? 'discussão' : 'discussões'}</span>}<button className="community-icon" aria-label="Atualizar discussões" disabled={loading} onClick={() => setReload(value => value + 1)}><RefreshCw size={17} /></button></div></div>
         <p className="community-sr-only" role="status">{announcement}</p>
         {error && <div className="community-error" role="alert"><p>{error}</p><button onClick={() => setReload(value => value + 1)}>Tentar novamente</button></div>}
-        {loading ? <p className="community-state" role="status">Carregando discussões…</p> : !error && !feed.items.length ? <div className="community-empty"><MessageSquare size={30} /><h3>{q || topic ? 'Nenhuma discussão encontrada' : 'A primeira conversa pode ser sua.'}</h3><p>{q || topic ? 'Tente outro termo ou explore todos os assuntos.' : 'Conte uma dúvida do jogo ou abra uma conversa sobre drenagem em Caraguatatuba.'}</p>{q || topic ? <button className="community-text-action" onClick={() => setParams({})}>Limpar filtros <ArrowUpRight size={17} /></button> : user ? <button className="community-primary" onClick={() => setComposer(true)}>Abrir discussão <PenLine size={17} /></button> : <CommunityLogin className="community-text-action" />}</div> : !loading && <div className="community-post-list">{feed.items.map(post => <article className="community-post-row" key={post.id}>
-          <Votes item={post} label={post.title} onVote={value => vote(post, value)} />
-          <div className="community-post-summary"><div className="community-meta"><Link className="community-topic" to={`/comunidade?topic=${post.topic}`}>{topicName(post.topic)}</Link><Author item={post} /></div><h3><Link to={`/comunidade/${post.id}`}>{post.title}</Link></h3><p className="community-excerpt">{post.body}</p><Link className="community-comment-link" to={`/comunidade/${post.id}`}><MessageSquare size={16} />{post.commentCount} {post.commentCount === 1 ? 'comentário' : 'comentários'}<span>Ler discussão <ArrowUpRight size={14} /></span></Link></div>
-        </article>)}</div>}
+        {loading ? <p className="community-state" role="status">Carregando discussões…</p> : !error && !feed.items.length ? <div className="community-empty"><MessageSquare size={30} /><h3>{q || topic ? 'Nenhuma discussão encontrada' : 'A primeira conversa pode ser sua.'}</h3><p>{q || topic ? 'Tente outro termo ou explore todos os assuntos.' : 'Conte uma dúvida do jogo ou abra uma conversa sobre drenagem em Caraguatatuba.'}</p>{q || topic ? <button className="community-text-action" onClick={() => setParams({})}>Limpar filtros <ArrowUpRight size={17} /></button> : user ? <button className="community-primary" onClick={() => setComposer(true)}>Abrir discussão <PenLine size={17} /></button> : <CommunityLogin className="community-text-action" />}</div> : !loading && <ol className="community-post-list">{feed.items.map(post => <li className="community-post-row" key={post.id}>
+          <ReplyGauge count={post.commentCount} />
+          <div className="community-post-summary">
+            <div className="community-meta"><Link className="community-topic" to={`/comunidade?topic=${post.topic}`}>{topicName(post.topic)}</Link><Author item={post} /></div>
+            <h3><Link to={`/comunidade/${post.id}`}>{post.title}</Link></h3>
+            <p className="community-excerpt">{post.body}</p>
+            <PostImage src={post.imageUrl} className="community-row-image" />
+            <div className="community-row-actions"><Votes item={post} label={post.title} onVote={value => vote(post, value)} /><Link className="community-comment-link" to={`/comunidade/${post.id}`}>Ler discussão <ArrowUpRight size={15} /></Link></div>
+          </div>
+        </li>)}</ol>}
         {!loading && feed.hasMore && <button className="community-load-more" disabled={moreLoading} onClick={more}>{moreLoading ? 'Carregando…' : 'Carregar mais discussões'}</button>}
+        <CommunityGuidelines />
       </section>
     </div>
   </main>;
@@ -145,13 +158,13 @@ export function CommunityDiscussion() {
   comments.items.forEach(item => { const parent = item.parentId && loadedIds.has(item.parentId) ? item.parentId : 'root'; (childrenByParent[parent] ||= []).push(item); });
 
   return <main className="community-page community-discussion-page">
-    <Link className="community-back" to="/comunidade"><ArrowLeft size={18} />Todas as discussões</Link>
-    <div className="community-layout">
-      <CommunityAside topic={post?.topic || ''} onTopic={topic => navigate(`/comunidade${topic ? `?topic=${topic}` : ''}`)} />
-      <div className="community-discussion" aria-busy={loading}>
+    <Link className="community-back" to={post?.groupId ? `/comunidade/grupos/${post.groupId}` : '/comunidade'}><ArrowLeft size={18} />{post?.groupId ? 'Voltar ao grupo' : 'Todas as discussões'}</Link>
+    <div className="community-folder">
+      <CommunityTabs topic={post?.topic ?? null} onTopic={topic => navigate(`${post?.groupId ? `/comunidade/grupos/${post.groupId}` : '/comunidade'}${topic ? `?topic=${topic}` : ''}`)} />
+      <div className="community-folder-body community-discussion" aria-busy={loading}>
         {error && <div className="community-error" role="alert"><p>{error}</p>{!post && <button onClick={() => setReload(value => value + 1)}>Tentar novamente</button>}</div>}
         {loading ? <p className="community-state" role="status">Carregando discussão…</p> : post && <>
-          {editing ? <PostForm initial={post} onCancel={() => setEditing(false)} onSubmit={async values => { const result = await communityApi(`posts/${id}`, { token, method: 'PATCH', body: values }); setPost(result); setEditing(false); }} /> : <article className="community-full-post"><Link className="community-topic" to={`/comunidade?topic=${post.topic}`}>{topicName(post.topic)}</Link><h1>{post.title}</h1><Author item={post} /><p className="community-full-body">{post.body}</p><div className="community-post-actions"><Votes item={post} label={post.title} onVote={value => vote('posts', post.id, value)} /><span><MessageSquare size={17} />{post.commentCount} {post.commentCount === 1 ? 'comentário' : 'comentários'}</span>{user?.id === post.authorId && <button className="community-text-action" onClick={() => setEditing(true)}><PenLine size={15} />Editar</button>}{user && (user.id === post.authorId || user.role === 'ADMIN') && <DeleteAction label="Remover discussão" onDelete={async () => { await communityApi(`posts/${id}`, { token, method: 'DELETE' }); navigate('/comunidade', { replace: true }); }} />}</div></article>}
+          {editing ? <PostForm initial={post} onCancel={() => setEditing(false)} onSubmit={async values => { const result = await communityApi(`posts/${id}`, { token, method: 'PATCH', body: values }); setPost(result); setEditing(false); }} /> : <article className="community-full-post"><Link className="community-topic" to={`/comunidade?topic=${post.topic}`}>{topicName(post.topic)}</Link>{post.groupId && <span className="community-private"><Lock size={14} />Conversa privada do grupo</span>}<h1>{post.title}</h1><Author item={post} /><p className="community-full-body">{post.body}</p><PostImage src={post.imageUrl} alt={`Imagem anexada a ${post.title}`} /><div className="community-post-actions"><Votes item={post} label={post.title} onVote={value => vote('posts', post.id, value)} /><ReplyGauge count={post.commentCount} />{user?.id === post.authorId && <button className="community-text-action" onClick={() => setEditing(true)}><PenLine size={15} />Editar</button>}{user && (user.id === post.authorId || user.role === 'ADMIN') && <DeleteAction label="Remover discussão" onDelete={async () => { await communityApi(`posts/${id}`, { token, method: 'DELETE' }); navigate(post.groupId ? `/comunidade/grupos/${post.groupId}` : '/comunidade', { replace: true }); }} />}</div></article>}
           <section className="community-comments" aria-labelledby="community-comments-heading"><h2 id="community-comments-heading">A conversa continua aqui</h2>{user ? <CommentForm onSubmit={body => addComment(body)} /> : <div className="community-login-note"><p>Você pode ler a conversa sem conta. Para comentar ou votar, entre no DrainMaster.</p><CommunityLogin className="community-text-action" /></div>}
             {!comments.items.length ? <p className="community-state">Ainda não há comentários. Acrescente sua experiência.</p> : <ol className="community-comment-list">{childrenByParent.root?.map(item => <CommentThread key={item.id} item={item} childrenByParent={childrenByParent} user={user} onReply={(commentId, body) => body === undefined ? setReplyId(commentId) : addComment(body, commentId)} onVote={(commentId, value) => vote('comments', commentId, value)} onDelete={removeComment} replyId={replyId} onCancelReply={() => setReplyId(null)} />)}</ol>}
             {comments.hasMore && <button className="community-load-more" disabled={moreLoading} onClick={more}>{moreLoading ? 'Carregando…' : 'Carregar mais comentários'}</button>}

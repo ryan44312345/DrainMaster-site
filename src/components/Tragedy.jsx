@@ -24,7 +24,7 @@ const slidesData = [
 
 const Tragedy = () => {
   return (
-    <section id="historia" className="relative bg-[#F7FAFC] py-24 md:py-36 px-6 md:px-16 overflow-hidden border-t-4 border-b-4 border-[#2C3A4E]">
+    <section id="historia" className="relative bg-[#F7FAFC] py-14 md:py-36 px-6 md:px-16 overflow-hidden border-t-4 border-b-4 border-[#2C3A4E]">
       
       {/* Background SVG 1: Mountain slope & Landslide Crack Silhouette (Top Right) */}
       <svg 
@@ -77,9 +77,9 @@ const Tragedy = () => {
             arrowHoverBackground: "#38BDF8",
           }}
           fontSizes={{
-            name: "2rem",
+            name: "clamp(1.5rem, 6vw, 2rem)",
             designation: "1rem",
-            quote: "1.125rem",
+            quote: "clamp(0.95rem, 3.6vw, 1.125rem)",
           }}
         />
       </div>

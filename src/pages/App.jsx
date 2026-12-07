@@ -21,6 +21,8 @@ const App = () => {
     });
 
     lenis.on('scroll', ScrollTrigger.update);
+    // Disponível para seções que rolam a página até um ponto (ex.: abas de Problemas).
+    window.homeLenis = lenis;
 
     gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
@@ -31,6 +33,7 @@ const App = () => {
     return () => {
       gsap.ticker.remove(lenis.raf);
       lenis.destroy();
+      if (window.homeLenis === lenis) delete window.homeLenis;
     };
   }, []);
 

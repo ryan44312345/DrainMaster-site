@@ -60,40 +60,44 @@ const Hero = () => {
   }, []);
 
   return (
-    <section id="hero" className="relative h-screen flex flex-col justify-end px-4 md:px-12 pb-8 md:pb-12 overflow-hidden">
+    <section id="hero" className="relative h-svh min-h-[520px] flex flex-col justify-end px-4 md:px-12 pb-6 md:pb-12 overflow-hidden">
       {/* Background Image (First Panorama) */}
       <div 
         ref={bgRef}
-        className="absolute -top-[25%] left-0 w-full h-[150%] -z-20 bg-cover bg-center origin-center"
-        style={{ backgroundImage: "url('https://upload.wikimedia.org/wikipedia/commons/9/93/Caraguatatuba_panorama.JPG')" }}
+        // Foto local em WebP (domínio público, Giorgione62/Wikimedia Commons): recorte vertical
+        // de 89 KB no celular e foto inteira de 146 KB a partir de 768px, no lugar dos 824 KB originais.
+        className="absolute -top-[25%] left-0 w-full h-[150%] -z-20 bg-cover bg-[position:50%_72%] md:bg-center origin-center bg-[url('/hero/hero-mobile.webp')] md:bg-[url('/hero/hero-desktop.webp')]"
       ></div>
 
       {/* Gray Gradient going from bottom to top */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-gray-950/90 via-gray-900/40 to-transparent pointer-events-none"></div>
       
       {/* Container for Texts */}
-      <div ref={textContainerRef} className="w-full relative z-10 flex flex-col items-center">
+      {/* container-type permite medir a largura real do bloco (cqw) e ajustar o título a ela */}
+      <div ref={textContainerRef} className="w-full relative z-10 flex flex-col items-center [container-type:inline-size]">
         
         {/* Top small texts (Left and Right aligned) */}
-        <div className="flex justify-between items-end w-full mb-1 md:mb-2 px-2 md:px-8">
-          <p className="hero-elem text-white font-semibold text-xs md:text-lg max-w-[200px] md:max-w-sm" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
+        <div className="flex justify-between items-end gap-4 w-full mb-3 md:mb-2 px-1 md:px-8">
+          <p className="hero-elem text-white font-semibold text-[13px] leading-snug md:text-lg max-w-[60%] md:max-w-sm" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
             Infraestrutura resiliente contra alagamentos
           </p>
-          <p className="hero-elem text-white font-bold text-xs md:text-lg" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
+          <p className="hero-elem text-white font-bold text-[13px] leading-snug md:text-lg text-right shrink-0" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
             Prevenção, Memória
           </p>
         </div>
 
         {/* Massive Serif Title */}
         <h1 
-          className="hero-elem w-full text-center font-serif text-white uppercase leading-none" 
+          // No celular o título quebra em DRAIN / MASTER e cresce para preencher a tela;
+          // a partir de 768px volta a uma linha (~7,16em de largura em Playfair, daí 100cqw / 7.3).
+          className="hero-elem w-full text-center font-serif text-white uppercase leading-[0.9] md:leading-none text-[calc(100cqw/4.1)] md:text-[min(calc(100cqw/7.3),20rem)]" 
           style={{ 
-            fontSize: 'clamp(3.5rem, 14vw, 20rem)', 
+            whiteSpace: 'nowrap', 
             textShadow: '0 10px 30px rgba(0,0,0,0.4), 0 2px 10px rgba(0,0,0,0.3)',
             letterSpacing: '-0.02em'
           }}
         >
-          DRAINMASTER
+          DRAIN<br className="md:hidden" />MASTER
         </h1>
       </div>
     </section>

@@ -8,6 +8,7 @@ import { UsersModule } from './users/users.module';
 import { GameModule } from './game/game.module';
 import { AdminModule } from './admin/admin.module';
 import { CommunityModule } from './community/community.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { CommunityModule } from './community/community.module';
     GameModule,
     AdminModule,
     CommunityModule,
+    ChatModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

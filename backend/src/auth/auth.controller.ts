@@ -33,6 +33,14 @@ export class AuthController {
   me(@Req() request: AuthRequest) {
     return this.auth.me(request.userId);
   }
+  @Post('refresh')
+  @HttpCode(200)
+  @UseGuards(AuthGuard)
+  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Header('Cache-Control', 'no-store')
+  refresh(@Req() request: AuthRequest) {
+    return this.auth.refresh(request.userId);
+  }
   @Post('forgot-password')
   @HttpCode(200)
   @Throttle({ default: { limit: 5, ttl: 60000 } })

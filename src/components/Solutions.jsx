@@ -367,6 +367,10 @@ const Solutions = () => {
       slider.removeEventListener('touchstart', handleTouchStart);
       slider.removeEventListener('touchend', handleTouchEnd);
       if (rafId3D) cancelAnimationFrame(rafId3D);
+      // Tira as cópias do carrossel: sem isso, quando o efeito roda de novo (StrictMode em
+      // desenvolvimento ou ao voltar para a home) elas se acumulam e ele começa no card errado.
+      slider.querySelectorAll('.clone').forEach(clone => clone.remove());
+      gsap.killTweensOf(slider);
     };
   }, []);
 

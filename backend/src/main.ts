@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { json } from 'express';
+import { json, raw } from 'express';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
@@ -20,6 +20,10 @@ async function bootstrap() {
       res.setHeader('Cache-Control', 'no-store');
       next();
     },
+  );
+  app.use(
+    '/api/community/images',
+    raw({ type: ['image/png', 'image/jpeg', 'image/webp', 'image/gif'], limit: '3mb' }),
   );
   app.use(json({ limit: '16kb' }));
   app.enableCors({

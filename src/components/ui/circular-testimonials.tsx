@@ -71,6 +71,7 @@ export const CircularTestimonials = ({
 
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const autoplayIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const testimonialsLength = useMemo(() => testimonials.length, [testimonials]);
   const activeTestimonial = useMemo(
@@ -179,7 +180,19 @@ export const CircularTestimonials = ({
     <div className="testimonial-container">
       <div className="testimonial-grid">
         {/* Images */}
-        <div className="image-container" ref={imageContainerRef}>
+        {/* No celular dá para arrastar a foto para os lados para trocar de card */}
+        <div
+          className="image-container"
+          ref={imageContainerRef}
+          onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(dx) < 40) return;
+            if (dx < 0) handleNext(); else handlePrev();
+          }}
+        >
           {testimonials.map((testimonial, index) => (
             <img
               key={testimonial.src}
@@ -330,6 +343,26 @@ export const CircularTestimonials = ({
         }
         .word {
           display: inline-block;
+        }
+        /* Celular: foto mais baixa, setas logo abaixo dela (antes do texto) e
+           espaços menores, para trocar de card sem precisar rolar a página. */
+        @media (max-width: 767px) {
+          .testimonial-container { padding: 0; }
+          .testimonial-grid { gap: 1.25rem; }
+          .image-container {
+            height: clamp(200px, 34svh, 300px);
+            width: 82%;
+            margin: 2.5rem auto 0;
+            touch-action: pan-y;
+          }
+          .arrow-buttons {
+            order: -1;
+            justify-content: center;
+            padding-top: 0;
+            margin: 0 0 1.25rem;
+          }
+          .designation { margin-bottom: 0.75rem; }
+          .quote { line-height: 1.6; }
         }
         @media (min-width: 768px) {
           .testimonial-grid {

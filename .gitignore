@@ -8,3 +8,6 @@ backend/src/generated/
 *.log
 .npm-cache/
 .impeccable/review/chrome-profile/
+
+# Contas reais salvas localmente para o seed (não versionar)
+backend/local-accounts/

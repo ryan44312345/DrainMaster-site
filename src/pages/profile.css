@@ -1,0 +1,349 @@
+/* Perfil: a página desce do asfalto até o fundo da galeria pluvial.
+   Cada camada escurece um pouco; a última (excluir conta) é a mais funda. */
+.profile-page {
+  --profile-ink: var(--color-brand-text);
+  --profile-muted: #5c6b7e;
+  color: var(--profile-ink);
+  font-family: var(--font-outfit);
+  background: var(--color-brand-primary);
+}
+
+.profile-state { padding: 160px 24px; text-align: center; color: var(--profile-muted); }
+
+.profile-guest { max-width: 640px; margin: 0 auto; padding: 160px 24px 120px; }
+.profile-guest h1 { font-family: var(--font-serif); font-size: clamp(40px, 6vw, 72px); line-height: 1; margin: 0 0 20px; }
+.profile-guest p { color: var(--profile-muted); margin: 0 0 28px; font-size: 18px; }
+
+/* Cabeçalho: tampa de bueiro + nome grande */
+.profile-head {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 140px 32px 72px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 48px;
+}
+.profile-cover { position: relative; width: clamp(150px, 18vw, 220px); aspect-ratio: 1; }
+.profile-cover svg { width: 100%; height: 100%; display: block; }
+.profile-cover-ring { fill: var(--color-brand-text); }
+.profile-cover-rim { fill: #9fb4c7; font-size: 11.5px; font-weight: 600; letter-spacing: .21em; font-family: var(--font-outfit); }
+/* Grelha da tampa: ranhuras de ferro fundido */
+.profile-cover-plate { fill: #1d3150; }
+.profile-cover-center {
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, .28) 9px 12px),
+    #1d3150;
+}
+.profile-cover-center span { font-family: var(--font-serif); font-weight: 700; font-size: clamp(40px, 5vw, 64px); color: var(--color-brand-accent); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.profile-cover-center img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #226d89; }
+.profile-kicker a { color: inherit; }
+.profile-id h1 { font-family: var(--font-serif); font-size: clamp(44px, 7.5vw, 112px); line-height: .95; letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; }
+.profile-meta { margin: 20px 0 0; color: var(--profile-muted); font-size: 16px; }
+.profile-meta-break { display: none; }
+
+/* Camadas */
+.profile-layer { --layer-bg: #fff; --layer-ink: var(--profile-ink); --layer-muted: var(--profile-muted); --layer-line: #d7e2ea; background: var(--layer-bg); color: var(--layer-ink); }
+.profile-layer--surface { --layer-bg: #ffffff; border-top: 6px solid var(--color-brand-text); }
+.profile-layer--groups { --layer-bg: #dcebf3; --layer-line: #b9d1df; }
+.profile-layer--gallery { --layer-bg: #2a4c6f; --layer-ink: #fff; --layer-muted: #d3e2ee; --layer-line: #5a82a6; }
+.profile-layer--bottom { --layer-bg: #0b1426; --layer-ink: #fff; --layer-muted: #93a3b6; --layer-line: #2c3c55; }
+
+.profile-layer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 32px 72px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+}
+.profile-depth { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--layer-muted); }
+.profile-depth span { font-family: var(--font-serif); font-size: 40px; letter-spacing: 0; text-transform: none; color: var(--layer-ink); line-height: 1; }
+.profile-layer--gallery .profile-depth span, .profile-layer--bottom .profile-depth span { color: var(--color-brand-accent); }
+.profile-layer--bottom .profile-depth span { color: var(--color-brand-highlight); }
+
+.profile-layer-body { max-width: 640px; }
+.profile-layer-body h2 { font-family: var(--font-serif); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; margin: 0 0 10px; }
+.profile-lead { margin: 0 0 28px; color: var(--layer-muted); font-size: 16px; line-height: 1.55; }
+.profile-lead a { color: var(--layer-ink); font-weight: 600; }
+
+/* Formulários: simples e fáceis de tocar, em qualquer camada */
+.profile-form { display: grid; gap: 18px; }
+.profile-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.profile-form input {
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid var(--layer-line);
+  border-radius: 0 14px 14px 14px;
+  background: var(--color-brand-primary);
+  color: var(--color-brand-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.profile-form input:focus-visible { outline: 3px solid var(--color-brand-accent); outline-offset: 2px; }
+.profile-form input:disabled { opacity: .6; }
+
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-brand-text);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.profile-button:hover:not(:disabled) { background: #203d5f; }
+.profile-button:disabled { opacity: .6; cursor: default; }
+.profile-layer--gallery .profile-button { background: var(--color-brand-accent); color: var(--color-brand-text); }
+.profile-layer--gallery .profile-button:hover:not(:disabled) { background: #7fd0ef; }
+.profile-button--danger, .profile-layer--bottom .profile-button { background: var(--color-brand-highlight); color: #5a1d0b; }
+.profile-button--danger:hover:not(:disabled) { background: #ffb48f !important; }
+.profile-link-button { border: 0; padding: 12px 0; background: transparent; color: var(--layer-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.profile-link-button:disabled { opacity: .6; }
+.profile-feedback { margin: 0; font-size: 14px; font-weight: 600; color: #1f6b45; }
+.profile-layer--gallery .profile-feedback, .profile-layer--bottom .profile-feedback { color: #9be0b9; }
+.profile-feedback.is-error { color: #a12a3a; }
+.profile-layer--gallery .profile-feedback.is-error, .profile-layer--bottom .profile-feedback.is-error { color: var(--color-brand-highlight); }
+
+/* Grupos: linhas de cano, cada uma leva ao chat do grupo */
+.profile-groups { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--layer-line); }
+.profile-groups li { border-bottom: 1.5px solid var(--layer-line); }
+.profile-groups a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding: 18px 4px; color: inherit; text-decoration: none; }
+.profile-groups a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.profile-groups strong { font-size: 19px; }
+.profile-groups span { font-size: 14px; color: var(--layer-muted); }
+
+@media (max-width: 760px) {
+  .profile-head { grid-template-columns: 1fr; align-items: start; gap: 28px; padding: 112px 20px 48px; }
+  .profile-cover { width: 140px; }
+  .profile-meta { font-size: 15px; }
+  .profile-meta > span { display: none; }
+  .profile-meta-break { display: inline; }
+  /* minmax(0, 1fr): deixa o conteúdo encolher (sem isso, o nome do grupo em uma linha estica a coluna) */
+  .profile-layer-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 44px 20px 52px; }
+  .profile-depth { flex-direction: row; align-items: baseline; gap: 12px; }
+  .profile-depth span { font-size: 28px; }
+}
+
+/* ===== Mar só na camada de grupos: começa com onda saindo do branco e termina entrando na galeria ===== */
+.profile-layer--groups, .profile-layer--gallery, .profile-layer--bottom { position: relative; overflow: hidden; isolation: isolate; }
+.profile-layer--groups .profile-layer-inner, .profile-layer--gallery .profile-layer-inner, .profile-layer--bottom .profile-layer-inner { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 120px; }
+.profile-layer--bottom .profile-layer-inner { padding-bottom: 160px; }
+.profile-layer--groups .profile-layer-body { max-width: 760px; }
+
+/* Claro perto da onda, bem mais fundo embaixo (onde nadam os peixes-lanterna) */
+.profile-sea { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.profile-sea--groups {
+  background: linear-gradient(180deg, #d9edf7 0%, #b6d8ea 45%, #6f9fbd 82%, #3f6a8c 100%); }
+
+.profile-wave { position: absolute; top: -1px; left: 0; width: 200%; height: 48px; display: block; will-change: transform; animation: profile-wave 16s linear infinite; }
+.profile-wave path { fill: #fff; }
+/* Segunda onda, mais clara e mais lenta, deslocada: dá profundidade à superfície */
+.profile-wave--back { height: 58px; opacity: .45; animation-duration: 26s; animation-direction: reverse; }
+@keyframes profile-wave { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+/* Galeria: continua de onde o ramal terminou e escurece; nunca passa do tom do fundo */
+/* Mesmo esquema da passagem para o fundo: a onda tem a cor de cima e a água
+   logo abaixo dela é um pouco mais escura, então a onda aparece sem linha reta */
+.profile-sea--gallery { background: linear-gradient(180deg, #34597a 0%, #305577 45%, #2a4c6f 100%); }
+.profile-sea--gallery .profile-wave path { fill: #3f6a8c; }
+.profile-sea--gallery .profile-sea-grain { mix-blend-mode: screen; opacity: .18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .9 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.profile-sea--bottom .profile-wave path { fill: #2a4c6f; }
+/* Fundo: sai do azul da galeria e vai escurecendo até quase preto */
+.profile-sea--bottom { background: linear-gradient(180deg, #23426a 0%, #142844 30%, #0a1629 62%, #03060c 100%); }
+.profile-sea--bottom .profile-sea-grain { mix-blend-mode: screen; opacity: .22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .9 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.profile-wave--bottom { bottom: -1px; }
+.profile-wave--bottom path { fill: #1d3150; }
+
+/* Grão da água (ruído SVG desenhado uma vez) */
+.profile-sea-grain { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .2 0 0 0 0 .32 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Peixes: atravessam da direita para a esquerda; cada camada tem os seus */
+.profile-fish { position: absolute; left: 0; animation: profile-swim 26s linear infinite; }
+.profile-fish svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.profile-fish-tail { transform-box: fill-box; transform-origin: 0% 50%; animation: profile-tail .45s ease-in-out infinite alternate; }
+
+.profile-fish--sardine { width: 54px; color: #6f94aa; }
+.profile-fish--sardine .profile-fish-tail { animation-duration: .28s; }
+.profile-fish--sardine.profile-fish--a { top: 12%; animation-duration: 15s; }
+.profile-fish--sardine.profile-fish--b { top: 18%; width: 38px; animation-duration: 15s; animation-delay: -.8s; }
+.profile-fish--sardine.profile-fish--c { top: 15%; width: 42px; animation-duration: 15s; animation-delay: -1.5s; }
+
+.profile-fish--reef { width: 64px; opacity: .92; }
+.profile-fish--reef.profile-fish--a { top: 36%; width: 72px; color: #57bee6; animation-duration: 28s; }
+.profile-fish--reef.profile-fish--b { top: 52%; width: 46px; color: #ffcaaf; animation-duration: 21s; animation-delay: -9s; }
+.profile-fish--reef.profile-fish--c { top: 74%; width: 90px; color: #2c6e8f; opacity: .45; animation-duration: 36s; animation-delay: -20s; }
+.profile-fish--reef.profile-fish--d { top: 44%; width: 38px; color: #f2a07b; animation-duration: 18s; animation-delay: -4s; }
+
+.profile-fish--lantern { width: 58px; color: #34557a; }
+.profile-fish--lantern .profile-fish-tail { animation-duration: .7s; }
+.profile-fish-glow circle { fill: #7fe3ff; filter: drop-shadow(0 0 3px #7fe3ff); animation: profile-glow 2.4s ease-in-out infinite alternate; }
+.profile-fish--lantern.profile-fish--a { top: 72%; animation-duration: 34s; }
+.profile-fish--lantern.profile-fish--b { top: 82%; width: 44px; animation-duration: 27s; animation-delay: -12s; }
+.profile-fish--lantern.profile-fish--c { top: 24%; width: 64px; opacity: .8; animation-duration: 42s; animation-delay: -25s; }
+.profile-fish--lantern.profile-fish--e { top: 62%; width: 50px; opacity: .85; animation-duration: 30s; animation-delay: -14s; }
+.profile-fish--lantern.profile-fish--f { top: 80%; width: 36px; opacity: .7; animation-duration: 25s; animation-delay: -3s; }
+.profile-sea--gallery .profile-fish--reef.profile-fish--c { top: 30%; opacity: .55; color: #5d8cb0; }
+.profile-fish--lantern.profile-fish--d { top: 38%; width: 40px; opacity: .6; animation-duration: 38s; animation-delay: -6s; }
+
+.profile-fish--angler { width: 130px; color: #22344f; }
+.profile-fish--angler .profile-fish-tail { animation-duration: 1.3s; }
+.profile-fish-lure { fill: #ffcaaf; filter: drop-shadow(0 0 6px #ffcaaf) drop-shadow(0 0 14px rgba(255, 202, 175, .7)); animation: profile-glow 1.8s ease-in-out infinite alternate; }
+.profile-fish--angler.profile-fish--a { top: 64%; animation-duration: 55s; animation-delay: -18s; }
+
+@keyframes profile-swim {
+  0%   { transform: translate3d(calc(100vw + 40px), 0, 0); }
+  25%  { transform: translate3d(75vw, -8px, 0); }
+  50%  { transform: translate3d(48vw, 6px, 0); }
+  75%  { transform: translate3d(22vw, -6px, 0); }
+  100% { transform: translate3d(-160px, 0, 0); }
+}
+@keyframes profile-tail { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes profile-glow { from { opacity: .45; } to { opacity: 1; } }
+
+/* Bolhas sobem na água clara; neve marinha desce devagar no escuro */
+.profile-bubble, .profile-snow { position: absolute; border-radius: 50%; }
+.profile-bubble { bottom: 40px; width: 9px; height: 9px; border: 1.5px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .15); animation: profile-rise 9s ease-in infinite; }
+.profile-snow { top: 50px; width: 3px; height: 3px; background: rgba(210, 230, 245, .55); animation: profile-sink 16s linear infinite; }
+.profile-drift--0 { left: 8%; animation-delay: 0s; }
+.profile-drift--1 { left: 14%; width: 6px; height: 6px; animation-delay: -3s; }
+.profile-drift--2 { left: 78%; width: 12px; height: 12px; animation-delay: -5s; animation-duration: 11s; }
+.profile-drift--3 { left: 84%; animation-delay: -1.5s; }
+.profile-drift--4 { left: 91%; width: 5px; height: 5px; animation-delay: -7s; }
+.profile-drift--5 { left: 4%; width: 11px; height: 11px; animation-delay: -6s; animation-duration: 12s; }
+.profile-snow.profile-drift--1, .profile-snow.profile-drift--2, .profile-snow.profile-drift--4, .profile-snow.profile-drift--5 { width: 2px; height: 2px; }
+@keyframes profile-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(12px, -300px, 0); opacity: 0; }
+}
+@keyframes profile-sink {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(-18px, 320px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-wave,
+  .profile-fish, .profile-fish-tail, .profile-bubble, .profile-snow, .profile-fish-glow circle, .profile-fish-lure { animation: none; }
+  .profile-fish--a { transform: translateX(70vw); }
+  .profile-fish--b { transform: translateX(82vw); }
+  .profile-fish--c { transform: translateX(6vw); }
+  .profile-fish--d { transform: translateX(60vw); }
+}
+
+/* Lista de grupos: cartões claros sobre a água */
+.profile-layer--groups .profile-groups { border: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.profile-layer--groups .profile-groups li { border: 0; }
+.profile-layer--groups .profile-groups a {
+  flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 18px;
+  padding: 16px 20px 16px 16px; border-radius: 0 20px 20px 20px;
+  background: rgba(255, 255, 255, .82); box-shadow: 0 8px 24px rgba(15, 28, 52, .08);
+  backdrop-filter: blur(2px); transition: transform .2s ease, background .2s ease;
+}
+.profile-layer--groups .profile-groups a:hover { background: #fff; transform: translateY(-2px); }
+.profile-layer--groups .profile-groups a:hover strong { text-decoration: none; }
+.profile-group-mark { flex-shrink: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 0 16px 16px 16px; background: var(--color-brand-accent); color: var(--color-brand-text); font-family: var(--font-serif); font-size: 26px; font-weight: 700; }
+.profile-group-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.profile-group-text strong { font-size: 19px; }
+.profile-group-text em { font-style: normal; font-size: 14px; color: var(--profile-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-group-text small { font-size: 13px; color: var(--profile-muted); }
+.profile-group-go { flex-shrink: 0; font-size: 22px; color: #226d89; }
+.profile-group-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 28px; }
+
+@media (max-width: 760px) {
+  .profile-layer--groups .profile-layer-inner, .profile-layer--gallery .profile-layer-inner, .profile-layer--bottom .profile-layer-inner { padding-top: 72px; padding-bottom: 92px; }
+  .profile-layer--bottom .profile-layer-inner { padding-bottom: 130px; }
+  .profile-wave { height: 32px; }
+  .profile-fish--reef.profile-fish--c { display: none; }
+  .profile-fish--angler { width: 92px; }
+  .profile-layer--groups .profile-groups a { gap: 14px; padding: 14px 16px 14px 12px; }
+  .profile-group-mark { width: 44px; height: 44px; font-size: 22px; }
+}
+
+/* ===== Superfície como praia: areia seca em cima, mais úmida e escura perto do mar ===== */
+.profile-layer--surface {
+  --layer-bg: #ecdcb6; --layer-line: #c9ad7a; --layer-muted: #6b5a3c;
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, #f1e3c2 0%, #ead7ae 60%, #dcc193 100%);
+}
+.profile-layer--surface .profile-layer-inner { position: relative; z-index: 1; padding-bottom: 96px; }
+/* Grãos de areia: ruído escuro e claro misturados (desenhado uma vez, sem animação) */
+.profile-layer--surface::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .28 0 0 0 0 .14 0 0 -2.2 0 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .92 0 0 2.4 0 -1.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+}
+/* Marcas que o vento e a água deixam na areia: linhas onduladas e irregulares */
+.profile-layer--surface::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120'%3E%3Cg fill='none' stroke='%23b8955c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M-10 22 C60 12 110 30 180 20 S300 8 370 22 S470 30 530 18'/%3E%3Cpath d='M30 58 C90 50 150 66 220 56 S330 46 400 60' opacity='.7'/%3E%3Cpath d='M-10 96 C70 86 130 104 200 94 S320 82 390 96 S480 104 530 92'/%3E%3Cpath d='M260 76 C300 70 340 80 380 74' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 80%, transparent 100%);
+}
+.profile-layer--surface .profile-depth span { color: var(--profile-ink); }
+.profile-layer--surface .profile-form input { background: #fffaf0; }
+
+/* A onda que abre o mar agora sai da areia molhada, com espuma branca por trás */
+.profile-sea--groups .profile-wave--top path { fill: #dcc193; }
+.profile-sea--groups .profile-wave--back { opacity: .85; }
+.profile-sea--groups .profile-wave--back path { fill: #f7fbfd; }
+
+/* Detalhes da praia */
+.profile-sand { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* Faixa de areia molhada: mais escura e com um brilho fino onde a água acabou de voltar */
+.profile-sand-wet { position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(160, 125, 78, .22) 55%, rgba(140, 108, 66, .32) 100%),
+    linear-gradient(180deg, transparent 58%, rgba(255, 255, 255, .28) 60%, transparent 66%); }
+.profile-pebble { position: absolute; border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%; box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .12), inset 1px 1px 0 rgba(255, 255, 255, .35), 1px 2px 0 rgba(120, 92, 52, .2); }
+.profile-footprint { position: absolute; width: 26px; height: 44px; fill: rgba(125, 92, 50, .3); }
+.profile-shell, .profile-starfish { position: absolute; filter: drop-shadow(1px 2px 0 rgba(120, 92, 52, .25)); }
+.profile-shell--a { left: 5%; top: 40%; width: 52px; transform: rotate(-14deg); }
+.profile-shell--b { right: 3%; top: 80%; width: 48px; transform: rotate(18deg); }
+.profile-starfish { left: 91%; top: 40%; width: 62px; transform: rotate(12deg); }
+@media (max-width: 760px) {
+  /* No celular só ficam as pedrinhas da borda direita, longe do texto */
+  .profile-footprint, .profile-pebble { display: none; }
+  .profile-pebble:nth-child(4), .profile-pebble:nth-child(5) { display: block; }
+  .profile-shell--a { left: auto; right: 6%; top: 10%; width: 26px; }
+  .profile-starfish { left: auto; right: 4%; top: auto; bottom: 8%; width: 32px; }
+  .profile-shell--b { display: none; }
+}
+
+/* Banner do usuário cobrindo todo o cabeçalho */
+.profile-banner.has-banner {
+  background: linear-gradient(180deg, rgba(5, 14, 28, .35), rgba(5, 14, 28, .78)), var(--banner) center / cover no-repeat;
+}
+.profile-banner.has-banner .profile-id h1,
+.profile-banner.has-banner .profile-meta,
+.profile-banner.has-banner .profile-kicker { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+
+/* Linha separando o oceano do rodapé */
+.profile-page { border-bottom: 4px solid #000; }
+
+/* Envio de arquivo e opção de remover */
+.profile-form input[type="file"] { padding: 10px; cursor: pointer; background: rgba(255, 255, 255, .7); }
+.profile-form input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--color-brand-text); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.profile-form .profile-check { flex-direction: row; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.profile-form .profile-check input { width: 18px; height: 18px; padding: 0; }
+.profile-hint { margin: -4px 0 0; font-size: 14px; color: var(--profile-muted); }

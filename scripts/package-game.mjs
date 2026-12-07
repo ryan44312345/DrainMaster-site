@@ -3,7 +3,7 @@ import { join } from 'node:path';
 const base = 'dist/drainmaster-game';
 const files = {};
 for (const name of await readdir(base)) {
- if (!name.endsWith('.wasm')) continue;
+ if (!name.endsWith('.wasm') && !name.endsWith('.pck')) continue;
  const data = await readFile(join(base, name));
  if (data.length <= 25 * 1024 * 1024) continue;
  files[name] = [];
@@ -27,8 +27,9 @@ await writeFile(join(base, 'hosting-loader.js'), `(() => {
    if (!response.ok) throw new Error('Falha ao carregar o motor do jogo: ' + response.status);
    return response.arrayBuffer();
   }));
-  return new Response(new Blob(buffers, { type: 'application/wasm' }), {
-   status: 200, headers: { 'Content-Type': 'application/wasm', 'Content-Length': String(buffers.reduce((sum, b) => sum + b.byteLength, 0)) }
+  const type = name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream';
+  return new Response(new Blob(buffers, { type }), {
+   status: 200, headers: { 'Content-Type': type, 'Content-Length': String(buffers.reduce((sum, b) => sum + b.byteLength, 0)) }
   });
  };
 })();\n`);

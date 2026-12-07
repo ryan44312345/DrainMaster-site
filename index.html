@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
     <title>DrainMaster</title>
+      <!-- Foto da hero: o navegador baixa só a versão do tamanho de tela atual, antes do JS. -->
+    <link rel="preload" as="image" type="image/webp" href="/hero/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/hero/hero-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
   </head>
   <body>
     <!-- /jogo — user-pinned-scroll-story.

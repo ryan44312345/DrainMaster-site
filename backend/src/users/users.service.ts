@@ -9,6 +9,7 @@ const safeUser = {
   email: true,
   createdAt: true,
   avatarUrl: true,
+  bannerUrl: true,
   role: true,
 } as const;
 @Injectable()
@@ -17,7 +18,7 @@ export class UsersService {
     private readonly prisma: PrismaService,
     private readonly auth: AuthService,
   ) {}
-  async profile(id: string, data: { name: string; avatarUrl?: string }) {
+  async profile(id: string, data: { name: string; avatarUrl?: string; bannerUrl?: string }) {
     return this.prisma.user.update({ where: { id }, data, select: safeUser });
   }
   async remove(id: string, password: string) {

@@ -17,6 +17,7 @@ model User {
   role String @default("PLAYER") @db.VarChar(16)
   progress GameProgress?
   avatarUrl    String? @db.VarChar(2048)
+  bannerUrl    String? @db.VarChar(2048)
   tokenVersion Int @default(0)
   failedLogins Int @default(0)
   lockedUntil DateTime?
@@ -28,6 +29,10 @@ model User {
   communityComments CommunityComment[]
   communityPostVotes CommunityPostVote[]
   communityCommentVotes CommunityCommentVote[]
+  communityGroupsOwned CommunityGroup[]
+  communityMemberships CommunityGroupMember[]
+  communityImages CommunityImage[]
+  chatMessages ChatMessage[]
 
   @@map("users")
 }
@@ -83,6 +88,10 @@ model CommunityPost {
   topic String @db.VarChar(24)
   title String @db.VarChar(160)
   body String @db.Text
+  groupId String? @db.Char(36)
+  group CommunityGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  imageId String? @db.Char(36)
+  image CommunityImage? @relation(fields: [imageId], references: [id], onDelete: SetNull)
   score Int @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -90,6 +99,7 @@ model CommunityPost {
   votes CommunityPostVote[]
   @@index([topic, createdAt])
   @@index([score, createdAt])
+  @@index([groupId, createdAt])
   @@map("community_posts")
 }
 
@@ -132,4 +142,59 @@ model CommunityCommentVote {
   @@id([userId, commentId])
   @@index([commentId])
   @@map("community_comment_votes")
+}
+
+model CommunityGroup {
+  id String @id @default(uuid()) @db.Char(36)
+  name String @db.VarChar(60)
+  description String @default("") @db.VarChar(280)
+  ownerId String @db.Char(36)
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  inviteCode String @unique @db.Char(24)
+  createdAt DateTime @default(now())
+  members CommunityGroupMember[]
+  posts CommunityPost[]
+  messages ChatMessage[]
+  @@index([ownerId])
+  @@map("community_groups")
+}
+
+model CommunityGroupMember {
+  groupId String @db.Char(36)
+  group CommunityGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  userId String @db.Char(36)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt DateTime @default(now())
+  @@id([groupId, userId])
+  @@index([userId])
+  @@map("community_group_members")
+}
+
+model CommunityImage {
+  id String @id @default(uuid()) @db.Char(36)
+  uploaderId String @db.Char(36)
+  uploader User @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  mime String @db.VarChar(16)
+  data Bytes @db.MediumBlob
+  createdAt DateTime @default(now())
+  posts CommunityPost[]
+  messages ChatMessage[]
+  @@index([uploaderId])
+  @@map("community_images")
+}
+
+// Bate-papo: groupId nulo é a sala aberta "Papo livre"; seq serve de cursor para buscar novidades.
+model ChatMessage {
+  seq Int @id @default(autoincrement())
+  groupId String? @db.Char(36)
+  group CommunityGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  authorId String @db.Char(36)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  body String @db.VarChar(2000)
+  imageId String? @db.Char(36)
+  image CommunityImage? @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  deleted Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([groupId, seq])
+  @@map("chat_messages")
 }

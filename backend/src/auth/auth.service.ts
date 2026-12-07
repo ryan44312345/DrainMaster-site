@@ -22,6 +22,7 @@ const safeUser = {
   email: true,
   createdAt: true,
   avatarUrl: true,
+  bannerUrl: true,
   role: true,
 } as const;
 const hashOptions = { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 };
@@ -83,6 +84,17 @@ export class AuthService implements OnModuleInit {
       where: { id: user.id },
       data: { failedLogins: 0, lockedUntil: null },
     });
+    return {
+      access_token: await this.jwt.signAsync({ sub: user.id, ver: user.tokenVersion }),
+      token_type: 'Bearer',
+      expires_in: this.config.getOrThrow<number>('JWT_TTL_SECONDS'),
+    };
+  }
+
+  // Renova uma sessão ainda válida; logout e troca de senha continuam invalidando pelo tokenVersion.
+  async refresh(id: string) {
+    const user = await this.prisma.user.findUnique({ where: { id }, select: { id: true, tokenVersion: true, disabled: true } });
+    if (!user || user.disabled) throw new UnauthorizedException();
     return {
       access_token: await this.jwt.signAsync({ sub: user.id, ver: user.tokenVersion }),
       token_type: 'Bearer',
